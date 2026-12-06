@@ -1,0 +1,42 @@
+﻿id,question,category,relevant_articles,retrieved_articles,refusal,answer,citation_precision,citation_coverage
+q01,Quelle est la durée du congé annuel payé dont bénéficie un salarié après six mois de service continu ?,factual,231,251|231|238|233|257,False,"Un salarié ayant six mois de service continu dans la même entreprise ou chez le même employeur bénéficie d’un congé annuel payé dont la durée est calculée à un jour et demi de travail effectif par mois de service. Pour les salariés âgés de moins de dix-huit ans, la durée est de deux jours de travail effectif par mois de service.
+
+Sources : Article 231, Article 238",1.0,1.0
+q02,"De combien la durée du congé annuel payé est-elle augmentée avec l'ancienneté, et quelle est la limite ?",factual,232,235|232|234|243|241,False,"La durée du congé annuel payé est augmentée à raison d'un jour et demi de travail effectif par période entière, continue ou non, de cinq années de service, sans toutefois que cette augmentation puisse porter la durée totale du congé à plus de trente jours de travail effectif.  
+
+Sources : Article 232, Article 234",1.0,1.0
+q03,"Quelle est la durée de la période d'essai pour un cadre, un employé et un ouvrier en contrat à durée indéterminée ?",factual,14,14|17|80|502|82,False,"La période d'essai pour un cadre est de trois mois, pour un employé de un mois et demi, et pour un ouvrier de quinze jours. Ces durées s'appliquent aux contrats à durée indéterminée.  
+
+Sources : Article 14",1.0,1.0
+q04,Quelle est la durée du congé de maternité prévue par le Code du travail ?,factual,152,261|152|300|255|277,False,"La salariée en état de grossesse bénéficie d'un congé de maternité de quatorze semaines, sauf stipulations plus favorables.  
+
+Sources : Article 152",1.0,1.0
+q05,Quelle est la durée normale de travail des salariés dans les activités non agricoles ?,factual,184,184|201|238|357|356,False,"La durée normale de travail des salariés dans les activités non agricoles est fixée à 2288 heures par année, soit 44 heures par semaine.  
+
+Sources : Article 184",1.0,1.0
+q06,"Quelles majorations de salaire s'appliquent aux heures supplémentaires effectuées de jour, de nuit et pendant le jour de repos hebdomadaire ?",multi_article,201,201|200|227|203|197,False,"Les heures supplémentaires effectuées entre 6 heures et 21 heures (activités non agricoles) ou entre 5 heures et 20 heures (activités agricoles) donnent lieu à une majoration de 25%. Les heures supplémentaires effectuées entre 21 heures et 6 heures (activités non agricoles) ou entre 20 heures et 5 heures (activités agricoles) bénéficient d'une majoration de 50%. Si ces heures sont effectuées le jour du repos hebdomadaire, la majoration est portée respectivement à 50% et 100%.  
+
+Sources : Article 201, Article 201",1.0,1.0
+q07,Après quelle durée de travail le salarié a-t-il droit à l'indemnité de licenciement et quel est le barème par année d'ancienneté ?,multi_article,52|53,53|52|234|184|71,False,"Le salarié a droit à l'indemnité de licenciement après six mois de travail dans la même entreprise [Article 52]. Le barème est le suivant : 96 heures de salaire pour les cinq premières années d'ancienneté ; 144 heures de salaire pour la période d'ancienneté allant de 6 à 10 ans ; 192 heures de salaire pour la période d'ancienneté allant de 11 à 15 ans ; 240 heures de salaire pour la période d'ancienneté dépassant 15 ans [Article 53].
+
+Sources : Article 52, Article 53",1.0,1.0
+q08,"En cas de faute grave, l'employeur peut-il licencier le salarié sans préavis ni indemnité ?",factual,61,61|13|51|43|293,False,"Oui, en cas de faute grave, l'employeur peut licencier le salarié sans préavis ni indemnité. Cette disposition est expressément prévue par la loi.  
+
+Sources : Article 61, Article 293",1.0,1.0
+q09,Quelles garanties le salarié doit-il avoir avant d'être licencié pour un motif disciplinaire ?,factual,62,13|61|64|63|155,False,"Le salarié licencié pour un motif disciplinaire doit être informé des motifs justifiant son licenciement, de la date à laquelle il a été entendu et doit être accompagné d'un procès-verbal. L'employeur doit justifier le licenciement par un motif acceptable et prouver que le salarié a abandonné son poste, si nécessaire. 
+
+Sources : Article 61, Article 63, Article 64",1.0,0.0
+q10,Dans quel délai l'employeur doit-il délivrer le certificat de travail au salarié qui quitte l'entreprise ?,factual,72,72|28|365|31|23,False,"L'employeur doit délivrer le certificat de travail au salarié qui quitte l'entreprise dans un délai maximum de huit jours, sous peine de dommages-intérêts.  
+
+Sources : Article 72",1.0,1.0
+q11,Quel est l'âge minimum pour qu'un mineur puisse être employé dans une entreprise ?,factual,143,143|145|323|227|162,False,"L'âge minimum pour qu'un mineur puisse être employé dans une entreprise est de quinze ans révolus. Cela est prévu à l'article 143.  
+
+Sources : Article 143",1.0,1.0
+q12,À partir de combien de salariés un comité de sécurité et d'hygiène doit-il être créé dans l'entreprise ?,factual,336,336|342|343|304|339,False,"Un comité de sécurité et d'hygiène doit être créé dans les entreprises qui occupent au moins 50 salariés. [Article 336]
+
+Sources : Article 336",1.0,1.0
+q13,"Le harcèlement sexuel commis par l'employeur constitue-t-il une faute grave, et quelles en sont les conséquences pour le salarié qui quitte son travail ?",factual,40,40|13|293|39|339,False,"Oui, le harcèlement sexuel commis par l'employeur constitue une faute grave [Article 40]. Le salarié qui quitte son travail en raison de cette faute grave est considéré comme licencié abusivement [Article 40].  
+
+Sources : Article 40, Article 40",1.0,1.0
+q14,ما هي المدة القانونية للعمل الأسبوعية بالنسبة للأجراء في الأنشطة غير الفلاحية؟,cross_lingual,184,,True,لا يمكنني الإجابة على هذا السؤال انطلاقا من مقتطفات مدونة الشغل المتوفرة.,0.0,0.0
+q15,Quel est le taux de la cotisation CNSS pour les allocations familiales en 2024 ?,insufficient,,202|493|348|402|71,True,Je ne peux pas répondre à cette question à partir des extraits du Code du travail fournis.,0.0,0.0

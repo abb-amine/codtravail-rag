@@ -1,0 +1,22 @@
+# Environnement virtuel et artefacts générés
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.env
+*.egg-info/
+
+# Caches et traces (régénérés par les commandes)
+data/processed/
+results/traces.jsonl
+results/*.log
+
+# Index et cache d'embeddings — régénérés par `codtravail-rag build`
+data/index/
+
+# Corpus source : téléchargé et vérifié (SHA-256) par scripts/download_corpus.py
+data/raw/code_travail_fr.pdf
+
+# Modèles téléchargés localement
+.cache/

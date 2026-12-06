@@ -1,0 +1,505 @@
+{
+  "timestamp": "20261118-221731",
+  "config": {
+    "llm": "ollama:qwen3:8b",
+    "embedding": "ollama:bge-m3",
+    "top_k": 5,
+    "judge": "qwen3:8b"
+  },
+  "metrics": {
+    "dense": {
+      "n": 15,
+      "n_answerable": 14,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9524,
+      "citation_precision": 0.9111,
+      "citation_coverage": 0.9333,
+      "unsupported_citation_rate": 0.0667,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "mean_latency_ms": 5273.9,
+      "p95_latency_ms": 6963.1,
+      "stage_breakdown": {
+        "generation": {
+          "mean_ms": 5272.58,
+          "p95_ms": 6961.65,
+          "share_pct": 100.0
+        },
+        "dense_search": {
+          "mean_ms": 0.64,
+          "p95_ms": 1.56,
+          "share_pct": 0.0
+        },
+        "query_embedding": {
+          "mean_ms": 0.44,
+          "p95_ms": 0.92,
+          "share_pct": 0.0
+        },
+        "citation_check": {
+          "mean_ms": 0.12,
+          "p95_ms": 0.22,
+          "share_pct": 0.0
+        },
+        "prompt_build": {
+          "mean_ms": 0.1,
+          "p95_ms": 0.2,
+          "share_pct": 0.0
+        }
+      }
+    },
+    "bm25": {
+      "n": 15,
+      "n_answerable": 14,
+      "hit@5": 0.8571,
+      "recall@5": 0.8571,
+      "mrr": 0.75,
+      "citation_precision": 0.8667,
+      "citation_coverage": 0.8,
+      "unsupported_citation_rate": 0.0,
+      "false_refusal_rate": 0.0714,
+      "refusal_accuracy": 1.0,
+      "mean_latency_ms": 5675.6,
+      "p95_latency_ms": 11331.6,
+      "stage_breakdown": {
+        "generation": {
+          "mean_ms": 6076.57,
+          "p95_ms": 11745.55,
+          "share_pct": 99.9
+        },
+        "bm25_search": {
+          "mean_ms": 3.7,
+          "p95_ms": 8.92,
+          "share_pct": 0.1
+        },
+        "prompt_build": {
+          "mean_ms": 0.31,
+          "p95_ms": 0.84,
+          "share_pct": 0.0
+        },
+        "citation_check": {
+          "mean_ms": 0.13,
+          "p95_ms": 0.16,
+          "share_pct": 0.0
+        }
+      }
+    },
+    "hybrid": {
+      "n": 15,
+      "n_answerable": 14,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9464,
+      "citation_precision": 0.9333,
+      "citation_coverage": 0.9333,
+      "unsupported_citation_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "mean_latency_ms": 5429.8,
+      "p95_latency_ms": 7201.8,
+      "stage_breakdown": {
+        "generation": {
+          "mean_ms": 5425.48,
+          "p95_ms": 7196.34,
+          "share_pct": 99.9
+        },
+        "bm25_search": {
+          "mean_ms": 2.76,
+          "p95_ms": 5.09,
+          "share_pct": 0.1
+        },
+        "dense_search": {
+          "mean_ms": 0.54,
+          "p95_ms": 0.81,
+          "share_pct": 0.0
+        },
+        "query_embedding": {
+          "mean_ms": 0.53,
+          "p95_ms": 0.86,
+          "share_pct": 0.0
+        },
+        "fusion_rrf": {
+          "mean_ms": 0.2,
+          "p95_ms": 0.37,
+          "share_pct": 0.0
+        },
+        "citation_check": {
+          "mean_ms": 0.15,
+          "p95_ms": 0.22,
+          "share_pct": 0.0
+        },
+        "prompt_build": {
+          "mean_ms": 0.12,
+          "p95_ms": 0.18,
+          "share_pct": 0.0
+        }
+      }
+    },
+    "hybrid+rerank": {
+      "n": 15,
+      "n_answerable": 14,
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9524,
+      "citation_precision": 0.9333,
+      "citation_coverage": 0.9333,
+      "unsupported_citation_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 1.0,
+      "mean_latency_ms": 13265.5,
+      "p95_latency_ms": 16353.0,
+      "stage_breakdown": {
+        "rerank": {
+          "mean_ms": 7864.15,
+          "p95_ms": 9201.79,
+          "share_pct": 59.3
+        },
+        "generation": {
+          "mean_ms": 5396.55,
+          "p95_ms": 7651.06,
+          "share_pct": 40.7
+        },
+        "bm25_search": {
+          "mean_ms": 2.61,
+          "p95_ms": 4.26,
+          "share_pct": 0.0
+        },
+        "dense_search": {
+          "mean_ms": 0.72,
+          "p95_ms": 1.29,
+          "share_pct": 0.0
+        },
+        "query_embedding": {
+          "mean_ms": 0.7,
+          "p95_ms": 1.42,
+          "share_pct": 0.0
+        },
+        "prompt_build": {
+          "mean_ms": 0.32,
+          "p95_ms": 1.12,
+          "share_pct": 0.0
+        },
+        "citation_check": {
+          "mean_ms": 0.23,
+          "p95_ms": 0.56,
+          "share_pct": 0.0
+        },
+        "fusion_rrf": {
+          "mean_ms": 0.18,
+          "p95_ms": 0.4,
+          "share_pct": 0.0
+        }
+      }
+    }
+  },
+  "ragas": {
+    "hybrid+rerank": {
+      "scores": {
+        "faithfulness": 0.6667,
+        "answer_relevancy": 0.8002,
+        "context_precision": 0.9102,
+        "context_recall": 0.9643
+      },
+      "per_sample": [
+        {
+          "id": "q01",
+          "question": "Quelle est la durée du congé annuel payé dont bénéficie un salarié après six mois de service continu ?",
+          "faithfulness": 0.8,
+          "answer_relevancy": 0.8777,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q02",
+          "question": "De combien la durée du congé annuel payé est-elle augmentée avec l'ancienneté, et quelle est la limite ?",
+          "faithfulness": 0.75,
+          "answer_relevancy": 0.7457,
+          "context_precision": 0.7,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q03",
+          "question": "Quelle est la durée de la période d'essai pour un cadre, un employé et un ouvrier en contrat à durée indéterminée ?",
+          "faithfulness": 0.8,
+          "answer_relevancy": 0.8012,
+          "context_precision": 0.8875,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q04",
+          "question": "Quelle est la durée du congé de maternité prévue par le Code du travail ?",
+          "faithfulness": 0.6667,
+          "answer_relevancy": 0.7625,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q05",
+          "question": "Quelle est la durée normale de travail des salariés dans les activités non agricoles ?",
+          "faithfulness": 0.6667,
+          "answer_relevancy": 0.9334,
+          "context_precision": 0.8056,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q06",
+          "question": "Quelles majorations de salaire s'appliquent aux heures supplémentaires effectuées de jour, de nuit et pendant le jour de repos hebdomadaire ?",
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7265,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q07",
+          "question": "Après quelle durée de travail le salarié a-t-il droit à l'indemnité de licenciement et quel est le barème par année d'ancienneté ?",
+          "faithfulness": 0.75,
+          "answer_relevancy": 0.6937,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q08",
+          "question": "En cas de faute grave, l'employeur peut-il licencier le salarié sans préavis ni indemnité ?",
+          "faithfulness": 0.3333,
+          "answer_relevancy": 0.7416,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q09",
+          "question": "Quelles garanties le salarié doit-il avoir avant d'être licencié pour un motif disciplinaire ?",
+          "faithfulness": 0.6667,
+          "answer_relevancy": 0.625,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q10",
+          "question": "Dans quel délai l'employeur doit-il délivrer le certificat de travail au salarié qui quitte l'entreprise ?",
+          "faithfulness": 0.6667,
+          "answer_relevancy": 0.9248,
+          "context_precision": 0.7,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q11",
+          "question": "Quel est l'âge minimum pour qu'un mineur puisse être employé dans une entreprise ?",
+          "faithfulness": 0.3333,
+          "answer_relevancy": 0.9561,
+          "context_precision": 0.95,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q12",
+          "question": "À partir de combien de salariés un comité de sécurité et d'hygiène doit-il être créé dans l'entreprise ?",
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.6379,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q13",
+          "question": "Le harcèlement sexuel commis par l'employeur constitue-t-il une faute grave, et quelles en sont les conséquences pour le salarié qui quitte son travail ?",
+          "faithfulness": 0.4,
+          "answer_relevancy": 0.7765,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q14",
+          "question": "ما هي المدة القانونية للعمل الأسبوعية بالنسبة للأجراء في الأنشطة غير الفلاحية؟",
+          "faithfulness": 0.5,
+          "answer_relevancy": 1.0,
+          "context_precision": 0.7,
+          "context_recall": 0.5
+        }
+      ],
+      "n": 14,
+      "excluded_refusals": [
+        "q15"
+      ],
+      "duration_s": 1074.5,
+      "judge": "ollama:qwen3:8b",
+      "embedding": "bge-m3"
+    },
+    "dense": {
+      "scores": {
+        "faithfulness": 0.7206,
+        "answer_relevancy": 0.799,
+        "context_precision": 0.9233,
+        "context_recall": 0.9286
+      },
+      "per_sample": [
+        {
+          "id": "q01",
+          "question": "Quelle est la durée du congé annuel payé dont bénéficie un salarié après six mois de service continu ?",
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.8648,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q02",
+          "question": "De combien la durée du congé annuel payé est-elle augmentée avec l'ancienneté, et quelle est la limite ?",
+          "faithfulness": 0.75,
+          "answer_relevancy": 0.7457,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q03",
+          "question": "Quelle est la durée de la période d'essai pour un cadre, un employé et un ouvrier en contrat à durée indéterminée ?",
+          "faithfulness": 1.0,
+          "answer_relevancy": 0.7477,
+          "context_precision": 0.9167,
+          "context_recall": 0.5
+        },
+        {
+          "id": "q04",
+          "question": "Quelle est la durée du congé de maternité prévue par le Code du travail ?",
+          "faithfulness": 0.6667,
+          "answer_relevancy": 0.8985,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q05",
+          "question": "Quelle est la durée normale de travail des salariés dans les activités non agricoles ?",
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.9299,
+          "context_precision": 0.7556,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q06",
+          "question": "Quelles majorations de salaire s'appliquent aux heures supplémentaires effectuées de jour, de nuit et pendant le jour de repos hebdomadaire ?",
+          "faithfulness": 0.8571,
+          "answer_relevancy": 0.7265,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q07",
+          "question": "Après quelle durée de travail le salarié a-t-il droit à l'indemnité de licenciement et quel est le barème par année d'ancienneté ?",
+          "faithfulness": 0.8571,
+          "answer_relevancy": 0.6182,
+          "context_precision": 0.7,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q08",
+          "question": "En cas de faute grave, l'employeur peut-il licencier le salarié sans préavis ni indemnité ?",
+          "faithfulness": 0.3333,
+          "answer_relevancy": 0.8126,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q09",
+          "question": "Quelles garanties le salarié doit-il avoir avant d'être licencié pour un motif disciplinaire ?",
+          "faithfulness": 0.8571,
+          "answer_relevancy": 0.5694,
+          "context_precision": 0.9167,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q10",
+          "question": "Dans quel délai l'employeur doit-il délivrer le certificat de travail au salarié qui quitte l'entreprise ?",
+          "faithfulness": 0.75,
+          "answer_relevancy": 0.8853,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q11",
+          "question": "Quel est l'âge minimum pour qu'un mineur puisse être employé dans une entreprise ?",
+          "faithfulness": 0.6667,
+          "answer_relevancy": 0.818,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q12",
+          "question": "À partir de combien de salariés un comité de sécurité et d'hygiène doit-il être créé dans l'entreprise ?",
+          "faithfulness": 0.5,
+          "answer_relevancy": 0.7238,
+          "context_precision": 1.0,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q13",
+          "question": "Le harcèlement sexuel commis par l'employeur constitue-t-il une faute grave, et quelles en sont les conséquences pour le salarié qui quitte son travail ?",
+          "faithfulness": 0.75,
+          "answer_relevancy": 0.8463,
+          "context_precision": 0.8875,
+          "context_recall": 1.0
+        },
+        {
+          "id": "q14",
+          "question": "ما هي المدة القانونية للعمل الأسبوعية بالنسبة للأجراء في الأنشطة غير الفلاحية؟",
+          "faithfulness": 0.6,
+          "answer_relevancy": 1.0,
+          "context_precision": 0.75,
+          "context_recall": 0.5
+        }
+      ],
+      "n": 14,
+      "excluded_refusals": [
+        "q15"
+      ],
+      "duration_s": 1034.7,
+      "judge": "ollama:qwen3:8b",
+      "embedding": "bge-m3"
+    }
+  },
+  "traces": {
+    "rerank": {
+      "count": 15,
+      "total_ms": 117961.7,
+      "max_ms": 9434.87,
+      "mean_ms": 7864.11
+    },
+    "generation": {
+      "count": 59,
+      "total_ms": 326489.7,
+      "max_ms": 17195.57,
+      "mean_ms": 5533.72
+    },
+    "bm25_search": {
+      "count": 45,
+      "total_ms": 134.94,
+      "max_ms": 13.02,
+      "mean_ms": 3.0
+    },
+    "dense_search": {
+      "count": 45,
+      "total_ms": 27.44,
+      "max_ms": 3.2,
+      "mean_ms": 0.61
+    },
+    "query_embedding": {
+      "count": 45,
+      "total_ms": 23.5,
+      "max_ms": 1.45,
+      "mean_ms": 0.52
+    },
+    "prompt_build": {
+      "count": 59,
+      "total_ms": 10.65,
+      "max_ms": 1.26,
+      "mean_ms": 0.18
+    },
+    "fusion_rrf": {
+      "count": 30,
+      "total_ms": 4.24,
+      "max_ms": 0.57,
+      "mean_ms": 0.14
+    },
+    "citation_check": {
+      "count": 59,
+      "total_ms": 6.06,
+      "max_ms": 0.59,
+      "mean_ms": 0.1
+    }
+  }
+}

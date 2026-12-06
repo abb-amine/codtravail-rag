@@ -1,0 +1,85 @@
+[
+  {
+    "question": "Dans quels cas le délai de préavis est-il suspendu ?",
+    "rewritten_question": null,
+    "answer": "Le délai de préavis est suspendu pendant la période d'incapacité temporaire, lorsqu'un salarié est victime d'un accident de travail ou atteint d'une maladie professionnelle, ainsi que pendant la période qui précède et suit l'accouchement dans les conditions prévues par les articles 154 et 156.  \n\nSources : Article 45, Article 239",
+    "cited_articles": [
+      45,
+      239
+    ],
+    "retrieved_articles": [
+      45,
+      239,
+      51,
+      13,
+      43
+    ],
+    "refusal": false,
+    "timings": {
+      "query_embedding": 8111.23,
+      "dense_search": 3.64,
+      "bm25_search": 4.7,
+      "fusion_rrf": 0.15,
+      "rerank": 6545.47,
+      "prompt_build": 0.13,
+      "generation": 15469.75,
+      "citation_check": 0.3
+    }
+  },
+  {
+    "question": "Et quelle indemnité est due si ce préavis n'est pas respecté ?",
+    "rewritten_question": "Quelle indemnité est due en cas de non-respect du délai de préavis ?",
+    "answer": "En cas de non-respect du délai de préavis, la partie responsable doit verser une indemnité de préavis égale à la rémunération qu'aurait perçue le salarié s'il était demeuré à son poste [Article 51]. L'employeur peut également compenser cette indemnité avec l'indemnité du congé annuel payé [Article 255].\n\nSources : Article 51, Article 255",
+    "cited_articles": [
+      51,
+      255
+    ],
+    "retrieved_articles": [
+      51,
+      255,
+      78,
+      82,
+      13
+    ],
+    "refusal": false,
+    "timings": {
+      "query_rewrite": 3818.42,
+      "query_embedding": 7907.3,
+      "dense_search": 0.47,
+      "bm25_search": 1.83,
+      "fusion_rrf": 0.11,
+      "rerank": 7742.43,
+      "prompt_build": 0.11,
+      "generation": 15270.01,
+      "citation_check": 0.11
+    }
+  },
+  {
+    "question": "Et en cas de faute grave, le préavis est-il toujours dû ?",
+    "rewritten_question": "En cas de faute grave, le salarié est-il tenu de verser un préavis ?",
+    "answer": "Non, en cas de faute grave, le salarié n'est pas tenu de verser un préavis. L'article 61 stipule que, en cas de faute grave, le salarié peut être licencié sans préavis ni indemnité ni versement de dommages-intérêts. De plus, l'article 293 précise que le non-respect des prescriptions de sécurité ou d'hygiène constitue une faute grave pouvant entraîner le licenciement sans préavis.\n\nSources : Article 61, Article 293",
+    "cited_articles": [
+      61,
+      293
+    ],
+    "retrieved_articles": [
+      61,
+      51,
+      293,
+      47,
+      13
+    ],
+    "refusal": false,
+    "timings": {
+      "query_rewrite": 3951.21,
+      "query_embedding": 8022.9,
+      "dense_search": 0.37,
+      "bm25_search": 1.14,
+      "fusion_rrf": 0.09,
+      "rerank": 7725.6,
+      "prompt_build": 0.12,
+      "generation": 15929.91,
+      "citation_check": 0.25
+    }
+  }
+]

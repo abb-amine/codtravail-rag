@@ -1,0 +1,20 @@
+{
+  "corpus": [
+    {
+      "file": "code_travail_fr.pdf",
+      "source": "miroir casainvest.ma du PDF Adala (ministère de la Justice, Maroc)",
+      "url": "https://casainvest.ma/sites/default/files/Code%20du%20travail.pdf",
+      "official_url": "https://adala.justice.gov.ma/api/uploads/2024/04/30/code%20du%20travail-1714463246806.pdf",
+      "official_url_note": "connexion fermée brutalement par le serveur lors du téléchargement (réessayé plusieurs fois) ; le miroir est identique octet pour octet",
+      "title": "Code du travail marocain (loi n° 65-99), version consolidée au 26 octobre 2011",
+      "pages": 206,
+      "bytes": 1368543,
+      "sha256": "f5766901e5ae5c4f8b6c52152aad95676ebc07322e852b0d2b96dc189be8b0ef",
+      "sha256_expected": "f5766901e5ae5c4f8b6c52152aad95676ebc07322e852b0d2b96dc189be8b0ef",
+      "match": true,
+      "downloaded_at": "2026-11-18"
+    }
+  ],
+  "arabic_reference_url": "https://dreamjob.ma/wp-content/uploads/2026/05/code-du-travail-maroc-arabe.pdf",
+  "arabic_note": "PDF arabe de 171 pages écarté : calque texte avec espaces parasites à l'intérieur des mots (BM25 et embeddings dégradés). Expérience cross-lingue AR -> FR à la place."
+}

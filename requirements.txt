@@ -1,0 +1,41 @@
+# Dépendances épinglées (testées sous Python 3.13.3, Windows 11)
+# Installation :  python -m venv .venv && .venv\Scripts\pip install -r requirements.txt
+
+pypdf==7.1.1
+numpy==2.5.5
+faiss-cpu==1.16.0
+httpx==0.28.1
+PyYAML==6.0.3
+python-dotenv==1.2.4
+
+# Chaîne LangChain (chargement, prompts, wrappers RAGAS)
+langchain-core==1.8.3
+langchain-ollama==1.1.0
+
+# Évaluation
+ragas==0.4.4
+pandas>=2.2
+datasets>=2.19
+
+# API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.3
+
+# Traçage
+opentelemetry-api==1.45.2
+opentelemetry-sdk==1.45.2
+# Optionnel : export OTLP vers Jaeger/Tempo
+# opentelemetry-exporter-otlp==1.45.2
+
+# Reranking cross-encoder (bonus). Le modèle BAAI/bge-reranker-v2-m3 (~570 Mo)
+# est téléchargé au premier usage ; en son absence, repli automatique sur le
+# reranker LLM (aucune dépendance supplémentaire).
+sentence-transformers==6.3.0
+torch==2.15.0
+
+# Divers
+tqdm==4.70.1
+
+# Développement
+pytest==9.2.0

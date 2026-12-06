@@ -1,0 +1,68 @@
+{
+  "timestamp": "20261118-220011",
+  "index_dir": "data/index",
+  "embedding": "ollama:bge-m3",
+  "vector_store": {
+    "backend": "faiss",
+    "model": "ollama:bge-m3",
+    "dim": 1024,
+    "count": 610,
+    "created_at": "2026-11-18T22:00:11",
+    "chunks": 610
+  },
+  "bm25_docs": 610,
+  "ingest": {
+    "documents": [
+      {
+        "file": "code_travail_fr.pdf",
+        "doc_id": "code_travail_fr",
+        "pages": 206,
+        "chars": 363486,
+        "articles": 588,
+        "duplicates": [],
+        "skipped_preamble_lines": 250,
+        "sha256": "f5766901e5ae5c4f8b6c52152aad95676ebc07322e852b0d2b96dc189be8b0ef",
+        "chunks": 610,
+        "missing": []
+      }
+    ],
+    "n_articles": 588,
+    "n_chunks": 610,
+    "n_chars": 287930,
+    "missing_articles": [],
+    "abrogated_articles": [
+      256
+    ],
+    "duplicate_articles": [],
+    "longest_articles": [
+      {
+        "article": 586,
+        "chars": 6082,
+        "parts": 6
+      },
+      {
+        "article": 533,
+        "chars": 1977,
+        "parts": 2
+      },
+      {
+        "article": 462,
+        "chars": 1919,
+        "parts": 2
+      },
+      {
+        "article": 450,
+        "chars": 1828,
+        "parts": 2
+      },
+      {
+        "article": 105,
+        "chars": 1820,
+        "parts": 2
+      }
+    ],
+    "per_lang": {
+      "fr": 610
+    }
+  }
+}

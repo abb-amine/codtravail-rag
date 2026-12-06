@@ -1,0 +1,894 @@
+{
+  "metrics": {
+    "n": 15,
+    "n_answerable": 14,
+    "hit@5": 0.8571,
+    "recall@5": 0.8571,
+    "mrr": 0.75,
+    "citation_precision": 0.8667,
+    "citation_coverage": 0.8,
+    "unsupported_citation_rate": 0.0,
+    "false_refusal_rate": 0.0714,
+    "refusal_accuracy": 1.0,
+    "mean_latency_ms": 5675.6,
+    "p95_latency_ms": 11331.6,
+    "stage_breakdown": {
+      "generation": {
+        "mean_ms": 6076.57,
+        "p95_ms": 11745.55,
+        "share_pct": 99.9
+      },
+      "bm25_search": {
+        "mean_ms": 3.7,
+        "p95_ms": 8.92,
+        "share_pct": 0.1
+      },
+      "prompt_build": {
+        "mean_ms": 0.31,
+        "p95_ms": 0.84,
+        "share_pct": 0.0
+      },
+      "citation_check": {
+        "mean_ms": 0.13,
+        "p95_ms": 0.16,
+        "share_pct": 0.0
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "q01",
+      "question": "Quelle est la durée du congé annuel payé dont bénéficie un salarié après six mois de service continu ?",
+      "ground_truth": "Après six mois de service continu dans la même entreprise, le salarié a droit à un congé annuel payé d'un jour et demi de travail effectif par mois de service, soit dix-huit jours ouvrables par an. Pour les salariés âgés de moins de dix-huit ans, la durée est de deux jours de travail effectif par mois de service (article 231).",
+      "relevant_articles": [
+        231
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "Un salarié ayant six mois de service continu dans la même entreprise ou chez le même employeur bénéficie d’un congé annuel payé dont la durée est calculée à un jour et demi de travail effectif par mois de service. Pour les salariés âgés de moins de dix-huit ans, la durée est de deux jours de travail effectif par mois de service.\n\nSources : Article 231, Article 238",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          231,
+          238
+        ],
+        "supported": [
+          231,
+          238
+        ],
+        "unsupported": [],
+        "relevant": [
+          231
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        251,
+        231,
+        238,
+        233,
+        257
+      ],
+      "contexts": [
+        "Le salarié ayant au moins six mois de service continu dans la même entreprise ou chez le même employeur et dont le contrat est rompu avant qu'il n'ait pu bénéficier de la totalité du congé annuel payé ou, le cas échéant, des congés annuels payés afférents aux 2 années antérieures auxquels il avait droit, doit recevoir une indemnité compensatrice pour le congé annuel payé ou les fractions des congés dont il n'a pas bénéficié. Tout mois de travail entamé par le salarié est considéré comme mois entier et entre en ligne de compte pour le calcul de l'indemnité compensatrice du congé annuel payé.",
+        "Sauf dispositions plus favorables du contrat de travail, de la convention collective de travail, du règlement intérieur ou des usages, tout salarié a droit, après six mois de service continu dans la même entreprise ou chez le même employeur, à un congé annuel payé dont la durée est fixée comme suit: 1. un jour et demi de travail effectif par mois de service; 2. deux jours de travail effectif par mois de service pour les salariés âgés de moins de dix-huit ans.",
+        "Pour la détermination de la durée du congé annuel payé, les dispositions suivantes doivent être observées: 1. un mois de travail correspond à vingt-six jours de travail effectif; 2. chaque période de travail continue ou discontinue de 191 heures dans les activités non agricoles et de 208 heures dans les activités agricoles correspond à un mois de travail.",
+        "Lorsque le contrat de travail est à durée déterminée, le salarié doit avoir bénéficié de la totalité de son congé annuel payé avant la date d'expiration dudit contrat.",
+        "Lorsqu'un salarié est décédé avant d'avoir bénéficié du congé annuel payé, il est versé à ses ayants droit par l'employeur l'indemnité compensatrice du congé que ce salarié aurait perçue, si le contrat avait été rompu le jour de son décès."
+      ],
+      "timings": {
+        "bm25_search": 7.17,
+        "prompt_build": 0.11,
+        "generation": 5392.27,
+        "citation_check": 0.16
+      },
+      "total_ms": 5399.71,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1177,
+        "completion_tokens": 92,
+        "duration_s": 5.392,
+        "total_duration_s": 3.001,
+        "load_duration_s": 0.041
+      }
+    },
+    {
+      "id": "q02",
+      "question": "De combien la durée du congé annuel payé est-elle augmentée avec l'ancienneté, et quelle est la limite ?",
+      "ground_truth": "La durée du congé annuel payé est augmentée d'un jour et demi de travail effectif par période entière, continue ou non, de cinq années de service. Cette augmentation ne peut pas porter la durée totale du congé à plus de trente jours de travail effectif (article 232).",
+      "relevant_articles": [
+        232
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "La durée du congé annuel payé est augmentée à raison d'un jour et demi de travail effectif par période entière, continue ou non, de cinq années de service, sans toutefois que cette augmentation puisse porter la durée totale du congé à plus de trente jours de travail effectif.  \n\nSources : Article 232, Article 234",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          232,
+          234
+        ],
+        "supported": [
+          232,
+          234
+        ],
+        "unsupported": [],
+        "relevant": [
+          232
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        235,
+        232,
+        234,
+        243,
+        241
+      ],
+      "contexts": [
+        "La durée du congé annuel payé est augmentée d'autant de jours qu'il y a de jours de fête payés et de jours fériés pendant la période du congé annuel payé. Les interruptions de travail dues à la maladie ne sont pas comptées dans le congé annuel payé.",
+        "La durée du congé annuel payé est augmentée à raison d'un jour et demi de travail effectif par période entière, continue ou non, de cinq années de service, sans toutefois que cette augmentation puisse porter la durée totale du congé à plus de trente jours de travail effectif.",
+        "La durée des services ouvrant droit au congé supplémentaire d'ancienneté défini à l'article 232 ci-dessus est appréciée soit à la date de départ en congé annuel payé, soit à la date d'expiration du contrat lorsque celui-ci ouvre droit à l'attribution d'une indemnité compensatrice du congé annuel payé.",
+        "La durée du congé annuel payé ne se confond pas avec le délai de préavis prévu à l'article 43. Section Il: Période et organisation du congé annuel payé",
+        "Les jours de repos compensateur peuvent s'ajouter à la durée du congé annuel payé."
+      ],
+      "timings": {
+        "bm25_search": 2.03,
+        "prompt_build": 0.32,
+        "generation": 5595.6,
+        "citation_check": 0.08
+      },
+      "total_ms": 5598.03,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 955,
+        "completion_tokens": 82,
+        "duration_s": 5.595,
+        "total_duration_s": 3.29,
+        "load_duration_s": 0.049
+      }
+    },
+    {
+      "id": "q03",
+      "question": "Quelle est la durée de la période d'essai pour un cadre, un employé et un ouvrier en contrat à durée indéterminée ?",
+      "ground_truth": "Pour les contrats à durée indéterminée, la période d'essai est de trois mois pour les cadres et assimilés, d'un mois et demi pour les employés et de quinze jours pour les ouvriers. Elle peut être renouvelée une seule fois (article 14).",
+      "relevant_articles": [
+        14
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "La période d'essai pour un cadre est de trois mois, pour un employé de un mois et demi, et pour un ouvrier de quinze jours. Ces durées s'appliquent aux contrats à durée indéterminée.  \n\nSources : Article 14",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          14
+        ],
+        "supported": [
+          14
+        ],
+        "unsupported": [],
+        "relevant": [
+          14
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        14,
+        17,
+        80,
+        502,
+        82
+      ],
+      "contexts": [
+        "1. La période d'essai en ce qui concerne les contrats à durée indéterminée est fixée à: - trois mois pour les cadres et assimilés; - un mois et demi pour les employés; - quinze jours pour les ouvriers. La période d'essai peut être renouvelée une seule fois. 2. La période d'essai en ce qui concerne les contrats à durée déterminée ne peut dépasser: - une journée au titre de chaque semaine de travail dans la limite de deux semaines lorsqu'il s'agit de contrats d'une durée inférieure à six mois; - un mois lorsqu'il s'agit de contrats d'une durée supérieure à six mois. Des périodes d'essai inférieures à celles mentionnées ci-dessus peuvent être prévues par le contrat de travail, la convention collective ou le règlement intérieur.",
+        "Lors de l'ouverture d'une entreprise pour la première fois ou d'un nouvel établissement au sein de l'entreprise ou lors du lancement d'un nouveau produit pour la première fois, dans les secteurs autres que le secteur agricole, il peut être conclu un contrat de travail à durée déterminée pour une période maximum d'une année renouvelable une seule fois. Passée cette période, le contrat devient dans tous les cas à durée indéterminée. Toutefois, le contrat conclu pour une durée maximum d'une année devient un contrat à durée indéterminée lorsqu'il est maintenu au-delà de sa durée. Dans le secteur agricole, le contrat de travail à durée déterminée peut être conclu pour une durée de six mois renouvelable à condition que la durée des contrats conclus ne dépasse pas deux ans. Le contrat devient par la suite à durée indéterminée.",
+        "Les contrats définis à l'article 79 ci-dessus doivent être établis par écrit. Ils sont, au choix des parties, d'une durée déterminée ou indéterminée. Les parties doivent, dans ce dernier cas, stipuler un délai de préavis fixé en vertu de la convention collective de travail, du règlement intérieur ou des usages sans être inférieur dans tous les cas à la durée fixée dans l'article 43 ci-dessus. Il peut être stipulé une période d'essai dont la durée ne peut être supérieure à six mois.",
+        "La période d'essai ne peut dépasser: 1. deux jours si le contrat est conclu pour une durée de moins d'un mois; 2. trois jours si le contrat est conclu pour une durée variant entre un et deux mois; 3. cinq jours si la durée du contrat dépasse deux mois.",
+        "Les conséquences de la rupture du contrat de travail du voyageur, représentant ou placier par la volonté de l'une des parties, sont réglées comme suit: 1. quand la rupture intervient au cours de la période d'essai, il n'est dû aucune indemnité; 2. quand la rupture intervient après l'expiration de la période d'essai et qu'elle est le fait de l'employeur, les dispositions suivantes doivent être observées: I. - S'il s'agit d'un contrat à durée indéterminée: a) - en cas d'inobservation du délai de préavis, il est dû au voyageur, représentant ou placier, à titre de salaire, le montant évalué en argent de tous les avantages directs et indirects qu'il aurait pu recueillir pendant le délai de préavis; b) - en cas de rupture abusive, il lui est dû des dommages-intérêts et l'indemnité de licenciement prévus respectivement par les articles 41 et 52 ci-dessus. II. - S'il s'agit de la résiliation anticipée d'un contrat à durée déterminée, il est dû au représentant, voyageur ou placier: a) à titre de salaire, le montant des avantages directs ou indirects qu'il aurait recueillis jusqu'à expiration du contrat et, en outre, le montant des avantages que le salarié percevrait par suite de la rupture du contrat; b) des dommages-intérêts dans les conditions prévues par l'article 33 ci-dessus."
+      ],
+      "timings": {
+        "bm25_search": 1.59,
+        "prompt_build": 0.15,
+        "generation": 4627.66,
+        "citation_check": 0.08
+      },
+      "total_ms": 4629.48,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1559,
+        "completion_tokens": 61,
+        "duration_s": 4.628,
+        "total_duration_s": 2.359,
+        "load_duration_s": 0.029
+      }
+    },
+    {
+      "id": "q04",
+      "question": "Quelle est la durée du congé de maternité prévue par le Code du travail ?",
+      "ground_truth": "La salariée en état de grossesse attesté par certificat médical dispose d'un congé de maternité de quatorze semaines, sauf stipulations plus favorables du contrat de travail, de la convention collective, du règlement intérieur ou des usages (article 152).",
+      "relevant_articles": [
+        152
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "La salariée en état de grossesse bénéficie d'un congé de maternité de quatorze semaines, sauf stipulations plus favorables.  \n\nSources : Article 152",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          152
+        ],
+        "supported": [
+          152
+        ],
+        "unsupported": [],
+        "relevant": [
+          152
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        261,
+        152,
+        300,
+        255,
+        277
+      ],
+      "contexts": [
+        "Par dérogation aux dispositions de l'article 1248 du dahir formant Code des obligations et contrats, le salarié bénéficie du privilège de premier rang prévu par ledit article en ce qui concerne le paiement de l'indemnité du congé annuel payé ou l'indemnité compensatrice du congé annuel payé, que les deux congés annuels payés aient été groupés ou non.",
+        "La salariée en état de grossesse attesté par certificat médical dispose d'un congé de maternité de quatorze semaines, sauf stipulations plus favorables dans le contrat de travail, la convention collective de travail ou le règlement intérieur.",
+        "En cas de violation des prescriptions législatives ou réglementaires relatives à la sécurité et à l'hygiène, que la procédure de mise en demeure soit ou non applicable, le tribunal peut prononcer une condamnation assortie de la fermeture temporaire de l'établissement pendant une durée qui ne peut être inférieure à dix jours ni supérieure à six mois, la fermeture entraînant l'interdiction visée à l'article 90 (2e alinéa) du Code pénal. En cas de non-respect de ces dispositions, les sanctions prévues par l'article 324 dudit code sont applicables. En cas de récidive, le tribunal peut prononcer la fermeture définitive de l'établissement conformément aux articles 90 et 324 du Code pénal.",
+        "Lorsqu'un salarié rompt le contrat de travail sans respecter le préavis dû à son employeur dans les conditions prévues par l'article 43 ci-dessus, celui-ci peut opérer une compensation entre l'indemnité du congé annuel payé et l'indemnité de préavis.",
+        "Les employeurs doivent accorder à leurs salariés, membres des conseils communaux, des permissions d'absence pour assister aux assemblées générales de ces conseils et aux réunions des commissions qui en relèvent s'ils en sont membres. Sauf accord contraire, l'absence prévue à l'alinéa ci-dessus n'est pas payée. Les heures du travail perdues, en raison de l'absence prévue par le présent article, peuvent être récupérées, sous réserve des dispositions relatives à la durée du travail prévues au chapitre premier du titre III du livre II de la présente loi."
+      ],
+      "timings": {
+        "bm25_search": 1.23,
+        "prompt_build": 0.4,
+        "generation": 4066.6,
+        "citation_check": 0.16
+      },
+      "total_ms": 4068.39,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1254,
+        "completion_tokens": 42,
+        "duration_s": 4.066,
+        "total_duration_s": 1.792,
+        "load_duration_s": 0.031
+      }
+    },
+    {
+      "id": "q05",
+      "question": "Quelle est la durée normale de travail des salariés dans les activités non agricoles ?",
+      "ground_truth": "Dans les activités non agricoles, la durée normale de travail est fixée à 2288 heures par année ou 44 heures par semaine. La durée annuelle globale peut être répartie sur l'année selon les besoins de l'entreprise, à condition que la durée normale du travail n'excède pas dix heures par jour, sous réserve des dérogations prévues aux articles 189, 190 et 192 (article 184).",
+      "relevant_articles": [
+        184
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "La durée normale de travail des salariés dans les activités non agricoles est fixée à 2288 heures par année, soit 44 heures par semaine.  \n\nSources : Article 184",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          184
+        ],
+        "supported": [
+          184
+        ],
+        "unsupported": [],
+        "relevant": [
+          184
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        184,
+        201,
+        238,
+        357,
+        356
+      ],
+      "contexts": [
+        "Dans les activités non agricoles, la durée normale de travail des salariés est fixée à 2288 heures par année ou 44 heures par semaine. La durée annuelle globale de travail peut être répartie sur l'année selon les besoins de l'entreprise à condition que la durée normale du travail n'excède pas dix heures par jour, sous réserve des dérogations visées aux articles 189, 190 et 192. Dans les activités agricoles, la durée normale de travail est fixée à 2496 heures dans l'année. Elle est répartie par périodes selon les nécessités des cultures suivant une durée journalière déterminée par l'autorité gouvernementale compétente, après consultation des organisations professionnelles des employeurs et des organisations syndicales des salariés les plus représentatives25. La réduction de la durée de travail dans les activités non agricoles de 2496 à 2288 heures dans l'année et dans les activités agricoles de 2700 à 2496 heures dans l'année n'entraîne aucune diminution du salaire. Les modalités d'application du présent article sont fixées par voie réglementaire26, après consultation des organisations professionnelles des employeurs et des organisations syndicales des salariés les plus représentatives.",
+        "Quel que soit le mode de rémunération du salarié, les heures supplémentaires donnent lieu à une majoration de salaire de 25% si elles sont effectuées entre 6 heures et 21 heures pour les activités non agricoles et entre 5 heures et 20 heures pour les activités agricoles, et de 50% si elles sont effectuées entre 21 heures et 6 heures pour les activités non agricoles et entre 20 heures et 5 heures pour les activités agricoles. La majoration est portée respectivement à 50% et à 100% si les heures supplémentaires sont effectuées le jour du repos hebdomadaire du salarié, même si un repos compensateur lui est accordé.",
+        "Pour la détermination de la durée du congé annuel payé, les dispositions suivantes doivent être observées: 1. un mois de travail correspond à vingt-six jours de travail effectif; 2. chaque période de travail continue ou discontinue de 191 heures dans les activités non agricoles et de 208 heures dans les activités agricoles correspond à un mois de travail.",
+        "Dans les activités non agricoles, le salaire minimum légal est calculé suivant la valeur déterminée par la réglementation en vigueur56. Les pourboires et les accessoires, en espèces ou en nature, entrent en ligne de compte pour l'appréciation du salaire minimum légal. Dans les activités agricoles, les avantages en nature ne sont pas pris en compte pour le calcul du salaire minimum légal.",
+        "Le salaire minimum légal ne peut être inférieur aux montants fixés par voie réglementaire55 pour les activités agricoles et non agricoles après avis des organisations professionnelles des employeurs et des organisations syndicales des salariés les plus représentatives."
+      ],
+      "timings": {
+        "bm25_search": 3.2,
+        "prompt_build": 0.3,
+        "generation": 4970.48,
+        "citation_check": 0.1
+      },
+      "total_ms": 4974.08,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1369,
+        "completion_tokens": 46,
+        "duration_s": 4.97,
+        "total_duration_s": 2.393,
+        "load_duration_s": 0.031
+      }
+    },
+    {
+      "id": "q06",
+      "question": "Quelles majorations de salaire s'appliquent aux heures supplémentaires effectuées de jour, de nuit et pendant le jour de repos hebdomadaire ?",
+      "ground_truth": "Les heures supplémentaires sont majorées de 25 % si elles sont effectuées entre 6 heures et 21 heures pour les activités non agricoles (5 heures à 20 heures pour les activités agricoles), et de 50 % entre 21 heures et 6 heures pour les activités non agricoles (20 heures à 5 heures pour les activités agricoles). La majoration est portée à 50 % et à 100 % lorsque les heures supplémentaires sont effectuées le jour du repos hebdomadaire du salarié, même si un repos compensateur lui est accordé (article 201).",
+      "relevant_articles": [
+        201
+      ],
+      "lang": "fr",
+      "category": "multi_article",
+      "mode": "bm25",
+      "answer": "Les heures supplémentaires effectuées entre 6 heures et 21 heures (activités non agricoles) ou entre 5 heures et 20 heures (activités agricoles) donnent lieu à une majoration de 25%. Les heures supplémentaires effectuées entre 21 heures et 6 heures (activités non agricoles) ou entre 20 heures et 5 heures (activités agricoles) bénéficient d'une majoration de 50%. Si ces heures sont effectuées le jour du repos hebdomadaire, la majoration est portée respectivement à 50% et 100%.  \n\nSources : Article 201, Article 201",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          201
+        ],
+        "supported": [
+          201
+        ],
+        "unsupported": [],
+        "relevant": [
+          201
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        201,
+        200,
+        227,
+        203,
+        197
+      ],
+      "contexts": [
+        "Quel que soit le mode de rémunération du salarié, les heures supplémentaires donnent lieu à une majoration de salaire de 25% si elles sont effectuées entre 6 heures et 21 heures pour les activités non agricoles et entre 5 heures et 20 heures pour les activités agricoles, et de 50% si elles sont effectuées entre 21 heures et 6 heures pour les activités non agricoles et entre 20 heures et 5 heures pour les activités agricoles. La majoration est portée respectivement à 50% et à 100% si les heures supplémentaires sont effectuées le jour du repos hebdomadaire du salarié, même si un repos compensateur lui est accordé.",
+        "Pour le salarié qui n'aura pas été occupé pendant la totalité de la semaine pour cause de licenciement, de démission, de congé annuel payé, d'accident de travail ou de maladie professionnelle ou en raison du repos donné à l'occasion d'un jour de fête payé ou d'un jour férié, chaque heure de travail effectuée en dehors de l'horaire de travail au cours de la semaine est considérée comme heure supplémentaire de travail. Les dispositions de l'alinéa ci-dessus s'appliquent au salarié embauché au cours de la semaine.",
+        "Les heures de travail perdues en raison du jour férié peuvent, après consultation des délégués des salariés et, le cas échéant, des représentants des syndicats dans l'entreprise, être récupérées dans le courant des trente jours qui suivent ledit jour, sans que la récupération puisse être effectuée le jour où le salarié doit bénéficier de son repos hebdomadaire, et sans qu'elle puisse avoir pour effet de porter la durée du travail au-delà de dix heures par jour. La récupération peut être effectuée le jour du repos hebdomadaire en usage à l'établissement. Toutefois, il ne peut être procédé à la récupération lorsque le jour du repos hebdomadaire coïncide avec un jour de fête payé. L'employeur doit faire connaître à l'agent chargé de l'inspection du travail, par écrit, les dates auxquelles aura lieu la récupération.",
+        "Sont punis d'une amende de 300 à 500 dirhams: 1. le dépassement de la durée de travail prévue par l'article 184; 2. le non-respect des dispositions de l'article 187; 3. la durée de travail de chaque équipe excédant la limite fixée par l'article 188; 4. le non-respect des dispositions de l'article 189; 5. la durée de travail excédant la limite fixée à l'article 190; 6. la non rémunération, en sus du salaire afférent à la durée normale de travail, des heures de travail effectuées en vertu de la dérogation permanente au titre des articles 190 ou 192; 7. la durée de travail supérieure à la limite de deux heures pendant le délai de trois jours fixé par l'article 192 ou la prolongation de la durée normale de travail après l'expiration dudit délai; 8. le défaut d'indemnisation des heures supplémentaires visée à l'article 196 ou la majoration non conforme aux taux fixés par l'article 201; 9. le calcul de la rémunération des heures supplémentaires non conforme aux dispositions de l'article 202. L'amende est appliquée autant de fois qu'il y a de salariés à l'égard desquels les dispositions des articles précités n'ont pas été observées, sans toutefois que le total des amendes dépasse le montant de 20.000 dirhams.",
+        "Les heures supplémentaires effectuées, en application de l'article 196 ci-dessus, au-delà de la durée normale hebdomadaire sont calculées en tenant compte des heures accomplies conformément aux articles 190 et 192 ci-dessus. Sont considérées comme heures supplémentaires les heures de travail accomplies au-delà de la durée normale de travail du salarié."
+      ],
+      "timings": {
+        "bm25_search": 3.87,
+        "prompt_build": 1.29,
+        "generation": 8810.9,
+        "citation_check": 0.15
+      },
+      "total_ms": 8816.21,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1633,
+        "completion_tokens": 158,
+        "duration_s": 8.811,
+        "total_duration_s": 5.759,
+        "load_duration_s": 0.067
+      }
+    },
+    {
+      "id": "q07",
+      "question": "Après quelle durée de travail le salarié a-t-il droit à l'indemnité de licenciement et quel est le barème par année d'ancienneté ?",
+      "ground_truth": "Le salarié en contrat à durée indéterminée a droit à une indemnité de licenciement après six mois de travail dans la même entreprise (article 52). Le montant par année ou fraction d'année de travail effectif est de 96 heures de salaire pour les cinq premières années d'ancienneté, 144 heures de salaire de 6 à 10 ans, 192 heures de 11 à 15 ans et 240 heures au-delà de 15 ans (article 53).",
+      "relevant_articles": [
+        52,
+        53
+      ],
+      "lang": "fr",
+      "category": "multi_article",
+      "mode": "bm25",
+      "answer": "Le salarié a droit à l'indemnité de licenciement après six mois de travail dans la même entreprise [Article 52]. Le barème est le suivant : 96 heures de salaire pour les cinq premières années d'ancienneté ; 144 heures de salaire pour la période d'ancienneté allant de 6 à 10 ans ; 192 heures de salaire pour la période d'ancienneté allant de 11 à 15 ans ; 240 heures de salaire pour la période d'ancienneté dépassant 15 ans [Article 53].\n\nSources : Article 52, Article 53",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          52,
+          53
+        ],
+        "supported": [
+          52,
+          53
+        ],
+        "unsupported": [],
+        "relevant": [
+          52,
+          53
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        53,
+        52,
+        234,
+        184,
+        71
+      ],
+      "contexts": [
+        "Le montant de l'indemnité de licenciement pour chaque année ou fraction d'année de travail effectif est égal à: - 96 heures de salaire pour les cinq premières années d'ancienneté; - 144 heures de salaire pour la période d'ancienneté allant de 6 à 10 ans; - 192 heures de salaire pour la période d'ancienneté allant de 11 à 15 ans; - 240 heures de salaire pour la période d'ancienneté dépassant 15 ans. Des dispositions plus favorables au salarié peuvent être prévues dans le contrat de travail, la convention collective de travail ou le règlement intérieur. Le salarié a également le droit de bénéficier, conformément à la législation et la réglementation en vigueur de l'indemnité de perte d'emploi pour des raisons économiques, technologiques ou structurelles.",
+        "Le salarié lié par un contrat de travail à durée indéterminée a droit à une indemnité, en cas de licenciement après six mois de travail dans la même entreprise quels que soient le mode de rémunération et la périodicité du paiement du salaire.",
+        "La durée des services ouvrant droit au congé supplémentaire d'ancienneté défini à l'article 232 ci-dessus est appréciée soit à la date de départ en congé annuel payé, soit à la date d'expiration du contrat lorsque celui-ci ouvre droit à l'attribution d'une indemnité compensatrice du congé annuel payé.",
+        "Dans les activités non agricoles, la durée normale de travail des salariés est fixée à 2288 heures par année ou 44 heures par semaine. La durée annuelle globale de travail peut être répartie sur l'année selon les besoins de l'entreprise à condition que la durée normale du travail n'excède pas dix heures par jour, sous réserve des dérogations visées aux articles 189, 190 et 192. Dans les activités agricoles, la durée normale de travail est fixée à 2496 heures dans l'année. Elle est répartie par périodes selon les nécessités des cultures suivant une durée journalière déterminée par l'autorité gouvernementale compétente, après consultation des organisations professionnelles des employeurs et des organisations syndicales des salariés les plus représentatives25. La réduction de la durée de travail dans les activités non agricoles de 2496 à 2288 heures dans l'année et dans les activités agricoles de 2700 à 2496 heures dans l'année n'entraîne aucune diminution du salaire. Les modalités d'application du présent article sont fixées par voie réglementaire26, après consultation des organisations professionnelles des employeurs et des organisations syndicales des salariés les plus représentatives.",
+        "Dans chaque catégorie professionnelle, les licenciements autorisés interviennent dans chaque établissement de l'entreprise, en tenant compte des éléments ci-après: 1. l'ancienneté; 2. la valeur professionnelle; 3. les charges familiales. Les salariés licenciés bénéficient d'une priorité de réembauchage dans les conditions prévues à l'article 508 ci-dessous."
+      ],
+      "timings": {
+        "bm25_search": 4.73,
+        "prompt_build": 0.22,
+        "generation": 17195.62,
+        "citation_check": 0.13
+      },
+      "total_ms": 17200.7,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1446,
+        "completion_tokens": 162,
+        "duration_s": 17.195,
+        "total_duration_s": 14.38,
+        "load_duration_s": 0.087
+      }
+    },
+    {
+      "id": "q08",
+      "question": "En cas de faute grave, l'employeur peut-il licencier le salarié sans préavis ni indemnité ?",
+      "ground_truth": "Oui. En cas de faute grave, le salarié peut être licencié sans préavis, sans indemnité et sans versement de dommages-intérêts (article 61).",
+      "relevant_articles": [
+        61
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "Oui, en cas de faute grave, l'employeur peut licencier le salarié sans préavis ni indemnité. Cette disposition est expressément prévue par la loi.  \n\nSources : Article 61, Article 293",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          61,
+          293
+        ],
+        "supported": [
+          61,
+          293
+        ],
+        "unsupported": [],
+        "relevant": [
+          61
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        61,
+        13,
+        51,
+        43,
+        293
+      ],
+      "contexts": [
+        "En cas de faute grave, le salarié peut être licencié sans préavis ni indemnité ni versement de dommages-intérêts.",
+        "La période d'essai est la période pendant laquelle chacune des parties peut rompre volontairement le contrat de travail, sans préavis ni indemnité. Toutefois, après au moins une semaine de travail, la rupture de la période d'essai non motivée par la faute grave du salarié, ne peut avoir lieu qu'en donnant l'un des délais de préavis suivants: - deux jours avant la rupture s'il est payé à la journée, à la semaine ou à la quinzaine; - huit jours avant la rupture s'il est payé au mois. Si, après l'expiration de la période d'essai, le salarié vient à être licencié sans qu'il ait commis de faute grave, celui-ci doit bénéficier d'un délai de préavis qui ne peut être inférieur à huit jours.",
+        "Toute rupture sans préavis du contrat de travail à durée indéterminée ou sans que le délai de préavis ait été intégralement observé, emporte, tant qu'elle n'est pas motivée par une faute grave, l'obligation pour la partie responsable de verser à l'autre partie une indemnité de préavis égale à la rémunération qu'aurait perçue le salarié s'il était demeuré à son poste.",
+        "La rupture unilatérale du contrat de travail à durée indéterminée12 est subordonnée, en l'absence de faute grave de l'autre partie, au respect du délai de préavis. Le délai et la durée du préavis sont réglementés par les textes législatifs et réglementaires, le contrat de travail, la convention collective de travail, le règlement intérieur ou les usages. Est nulle de plein droit toute clause du contrat du travail, de la convention collective de travail, du règlement intérieur ou des usages fixant un délai de préavis inférieur à la durée fixée par les textes législatifs ou réglementaires. Est nulle, dans tous les cas, toute clause fixant le délai de préavis à moins de huit jours. L'employeur et le salarié sont dispensés du respect du délai de préavis en cas de force majeure.",
+        "Le fait pour les salariés, dûment informés selon les modalités prévues par l'article 289 ci-dessus, de ne pas se conformer aux prescriptions particulières relatives à la sécurité ou à l'hygiène pour l'exécution de certains travaux dangereux au sens de la présente loi et de la réglementation prise pour son application, constitue une faute grave pouvant entraîner le licenciement sans préavis, ni indemnité de licenciement, ni dommages-intérêts."
+      ],
+      "timings": {
+        "bm25_search": 2.14,
+        "prompt_build": 0.37,
+        "generation": 4643.13,
+        "citation_check": 0.17
+      },
+      "total_ms": 4645.81,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1238,
+        "completion_tokens": 52,
+        "duration_s": 4.643,
+        "total_duration_s": 2.051,
+        "load_duration_s": 0.034
+      }
+    },
+    {
+      "id": "q09",
+      "question": "Quelles garanties le salarié doit-il avoir avant d'être licencié pour un motif disciplinaire ?",
+      "ground_truth": "Avant le licenciement, le salarié doit pouvoir se défendre et être entendu par l'employeur ou son représentant, en présence du délégué des salariés ou du représentant syndical de l'entreprise qu'il choisit lui-même, dans un délai ne dépassant pas huit jours à compter de la constatation de l'acte qui lui est imputé. Un procès-verbal est dressé et signé par les deux parties, une copie est délivrée au salarié ; en cas de refus d'une partie, il est recouru à l'inspecteur du travail (article 62).",
+      "relevant_articles": [
+        62
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "Le salarié licencié pour un motif disciplinaire doit être informé des motifs justifiant son licenciement, de la date à laquelle il a été entendu et doit être accompagné d'un procès-verbal. L'employeur doit justifier le licenciement par un motif acceptable et prouver que le salarié a abandonné son poste, si nécessaire. \n\nSources : Article 61, Article 63, Article 64",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          61,
+          63,
+          64
+        ],
+        "supported": [
+          61,
+          63,
+          64
+        ],
+        "unsupported": [],
+        "relevant": [
+          62
+        ],
+        "missing_relevant": [
+          62
+        ],
+        "citation_precision": 1.0,
+        "citation_coverage": 0.0
+      },
+      "retrieved_articles": [
+        13,
+        61,
+        64,
+        63,
+        155
+      ],
+      "contexts": [
+        "La période d'essai est la période pendant laquelle chacune des parties peut rompre volontairement le contrat de travail, sans préavis ni indemnité. Toutefois, après au moins une semaine de travail, la rupture de la période d'essai non motivée par la faute grave du salarié, ne peut avoir lieu qu'en donnant l'un des délais de préavis suivants: - deux jours avant la rupture s'il est payé à la journée, à la semaine ou à la quinzaine; - huit jours avant la rupture s'il est payé au mois. Si, après l'expiration de la période d'essai, le salarié vient à être licencié sans qu'il ait commis de faute grave, celui-ci doit bénéficier d'un délai de préavis qui ne peut être inférieur à huit jours.",
+        "En cas de faute grave, le salarié peut être licencié sans préavis ni indemnité ni versement de dommages-intérêts.",
+        "Une copie de la décision de licenciement ou de la lettre de démission est adressée à l'agent chargé de l'inspection du travail. La décision de licenciement doit comporter les motifs justifiant le licenciement du salarié, la date à laquelle il a été entendu et être assortie du procès-verbal visé à l'article 62 ci-dessus. Le tribunal ne peut connaître que des motifs mentionnés dans la décision de licenciement et des circonstances dans lesquelles elle a été prise.",
+        "La décision des sanctions disciplinaires prévues à l'article 37 ci-dessus ou la décision de licenciement est remise au salarié intéressé en mains propres contre reçu ou par lettre recommandée avec accusé de réception, dans un délai de 48 heures suivant la date à laquelle la décision précitée a été prise. La justification du licenciement par un motif acceptable incombe à l'employeur. De même, il doit prouver, lorsqu'il le prétend, que le salarié a abandonné son poste.",
+        "La salariée en couches avant la date présumée doit avertir l'employeur, par lettre recommandée avec accusé de réception, du motif de son absence et de la date à laquelle elle entend reprendre son travail."
+      ],
+      "timings": {
+        "bm25_search": 2.87,
+        "prompt_build": 0.1,
+        "generation": 5543.04,
+        "citation_check": 0.12
+      },
+      "total_ms": 5546.13,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1112,
+        "completion_tokens": 94,
+        "duration_s": 5.543,
+        "total_duration_s": 2.94,
+        "load_duration_s": 0.031
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Dans quel délai l'employeur doit-il délivrer le certificat de travail au salarié qui quitte l'entreprise ?",
+      "ground_truth": "L'employeur doit délivrer au salarié un certificat de travail à la cessation du contrat, dans un délai maximum de huit jours, sous peine de dommages-intérêts (article 72). Le certificat indique uniquement la date d'entrée, la date de sortie et les postes occupés, sauf accord pour des mentions complémentaires.",
+      "relevant_articles": [
+        72
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "L'employeur doit délivrer le certificat de travail au salarié qui quitte l'entreprise dans un délai maximum de huit jours, sous peine de dommages-intérêts.  \n\nSources : Article 72",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          72
+        ],
+        "supported": [
+          72
+        ],
+        "unsupported": [],
+        "relevant": [
+          72
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        72,
+        28,
+        365,
+        31,
+        23
+      ],
+      "contexts": [
+        "L'employeur doit délivrer au salarié un certificat de travail, à la cessation du contrat de travail, dans un délai maximum de huit jours, sous peine de dommages-intérêts. Le certificat de travail doit exclusivement indiquer la date de l'entrée du salarié dans l'entreprise, celle de sa sortie et les postes de travail qu'il a occupés. Toutefois, par accord entre les deux parties, le certificat de travail peut comporter des mentions relatives aux qualifications professionnelles du salarié et aux services qu'il a rendus. Le certificat de travail est exempté des droits d'enregistrement même s'il comporte des indications autres que celles prévues au deuxième alinéa ci-dessus. L'exemption s'étend au certificat portant la mention de: \" libre de tout engagement \" ou toute autre formule établissant que le contrat de travail a pris fin de manière ordinaire.",
+        "Tout cautionnement doit être versé, dans un délai de quinze jours à dater de sa réception par l'employeur, à la Caisse de dépôt et de gestion; ce dépôt doit être mentionné sur le registre prévu à l'article 26 ci-dessus et constaté par un certificat de dépôt tenu à la disposition de l'agent chargé de l'inspection du travail.",
+        "Le salaire rémunéré à l'heure ou à la journée doit être payé au salarié dans les vingt-quatre heures lorsque celui-ci est licencié, et dans les soixante-douze heures suivantes lorsqu'il quitte l'employeur de son plein gré.",
+        "Sont punis d'une amende de 2.000 à 5.000 dirhams: 1. le défaut de tenue du registre prévu à l'article 26 ou le défaut d'inscription dans ledit registre des mentions qui doivent y être portées; 2. le défaut de remise du récépissé du cautionnement prévu à l'article 26; 3. le non-respect du délai et des conditions prévus par l'article 28 dans lesquels l'employeur doit faire le dépôt du cautionnement prescrit par ledit article; 4. le défaut du certificat de dépôt prévu par l'article 28 ou le défaut de présentation dudit certificat à l'agent chargé de l'inspection du travail; 5. la saisie ou l'utilisation dans un intérêt personnel ou pour les besoins de l'entreprise, des sommes en espèces ou titres remis à titre de cautionnement.",
+        "Les salariés ont le droit de bénéficier des programmes de lutte contre l'analphabétisme et de formation continue. Les conditions et les modalités du bénéfice de ces formations sont fixées par voie réglementaire. L'employeur est tenu de délivrer au salarié une carte de travail. La carte doit comporter les mentions fixées par voie réglementaire8. Elle doit être renouvelée en cas de changement de la qualification professionnelle du salarié ou du montant du salaire."
+      ],
+      "timings": {
+        "bm25_search": 13.02,
+        "prompt_build": 0.18,
+        "generation": 4891.88,
+        "citation_check": 0.08
+      },
+      "total_ms": 4905.16,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1262,
+        "completion_tokens": 51,
+        "duration_s": 4.892,
+        "total_duration_s": 2.367,
+        "load_duration_s": 0.036
+      }
+    },
+    {
+      "id": "q11",
+      "question": "Quel est l'âge minimum pour qu'un mineur puisse être employé dans une entreprise ?",
+      "ground_truth": "Les mineurs ne peuvent être employés ni admis dans les entreprises ou chez les employeurs avant l'âge de quinze ans révolus (article 143).",
+      "relevant_articles": [
+        143
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "L'âge minimum pour qu'un mineur puisse être employé dans une entreprise est de quinze ans révolus. Cela est prévu à l'article 143.  \n\nSources : Article 143",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          143
+        ],
+        "supported": [
+          143
+        ],
+        "unsupported": [],
+        "relevant": [
+          143
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        143,
+        145,
+        323,
+        227,
+        162
+      ],
+      "contexts": [
+        "Les mineurs ne peuvent être employés ni être admis dans les entreprises ou chez les employeurs avant l'âge de quinze ans révolus19.",
+        "Aucun mineur de moins de 18 ans ne peut, sans autorisation écrite préalablement remise par l'agent chargé de l'inspection du travail pour chaque mineur et après consultation de son tuteur, être employé à titre 19 - L’âge mentionné ci-dessus par l’article 145 a été fixé conformément à la convention de l’organisation internationale du travail n° 138 relative à l’âge minimum d’admission à l’emploi signé le 26 Juin 1973. (et ratifiée par le Maroc le 6 Juin 2000). Ainsi qu’à l’article premier du dahir n° 1-00-200 du 15 Safar 1421 (19 Mai 2000) portant promulgation de la loi n° 04-00 modifiant et complétant le dahir n° 1-63-071 du 25 Joumada II 1383 (13 Novembre 1963) relatif à l’organisation de l’enseignement fondamental, qui stipule: - «L’enseignement fondamental constitue un droit et une obligation pour tous les enfants marocains des deux sexes ayant atteint l’âge de 6 ans. - L’Etat s’engage à leur assurer cet enseignement gratuitement dans le plus proche établissement d’enseignement public de leur lieu de résidence. Les parents et tuteurs s’obligent de leur part à faire suivre cet enseignement à leur enfants jusqu’à ce qu’ils atteignent l’âge de quinze ans révolus»; Bulletin Officiel n°4800 du 28 Safar 1421 (1 Juin 2000), p.383. de salarié comme comédien ou interprète dans les spectacles publics faits par les entreprises dont la liste est fixée par voie réglementaire20.",
+        "Le médecin du travail doit être mis au courant par le chef d'entreprise de la composition des produits employés dans son entreprise. Le médecin du travail est tenu au secret des dispositifs industriels et techniques et de la composition des produits employés.",
+        "Les heures de travail perdues en raison du jour férié peuvent, après consultation des délégués des salariés et, le cas échéant, des représentants des syndicats dans l'entreprise, être récupérées dans le courant des trente jours qui suivent ledit jour, sans que la récupération puisse être effectuée le jour où le salarié doit bénéficier de son repos hebdomadaire, et sans qu'elle puisse avoir pour effet de porter la durée du travail au-delà de dix heures par jour. La récupération peut être effectuée le jour du repos hebdomadaire en usage à l'établissement. Toutefois, il ne peut être procédé à la récupération lorsque le jour du repos hebdomadaire coïncide avec un jour de fête payé. L'employeur doit faire connaître à l'agent chargé de l'inspection du travail, par écrit, les dates auxquelles aura lieu la récupération.",
+        "Une chambre spéciale d'allaitement doit être aménagée dans toute entreprise ou à proximité immédiate lorsque cette entreprise occupe au moins cinquante salariées âgées de plus de seize ans. Les chambrés d'allaitement peuvent servir de garderies pour les enfants des salariées travaillant dans l'entreprise. Les conditions d'admission des enfants, celles requises dans les chambres d'allaitement ainsi que les conditions de surveillance et d'installations d'hygiène de ces chambres sont fixées par l'autorité gouvernementale chargée du travail21."
+      ],
+      "timings": {
+        "bm25_search": 2.59,
+        "prompt_build": 0.11,
+        "generation": 4552.27,
+        "citation_check": 0.16
+      },
+      "total_ms": 4555.13,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1533,
+        "completion_tokens": 49,
+        "duration_s": 4.552,
+        "total_duration_s": 1.947,
+        "load_duration_s": 0.03
+      }
+    },
+    {
+      "id": "q12",
+      "question": "À partir de combien de salariés un comité de sécurité et d'hygiène doit-il être créé dans l'entreprise ?",
+      "ground_truth": "Les comités de sécurité et d'hygiène doivent être créés dans les entreprises industrielles, commerciales et d'artisanat ainsi que dans les exploitations agricoles et forestières et leurs dépendances qui occupent au moins 50 salariés (article 336).",
+      "relevant_articles": [
+        336
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "Un comité de sécurité et d'hygiène doit être créé dans les entreprises qui occupent au moins 50 salariés. [Article 336]\n\nSources : Article 336",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          336
+        ],
+        "supported": [
+          336
+        ],
+        "unsupported": [],
+        "relevant": [
+          336
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        336,
+        342,
+        343,
+        304,
+        339
+      ],
+      "contexts": [
+        "Les comités de sécurité et d'hygiène doivent être créés dans les entreprises industrielles, commerciales et d'artisanat, et dans les exploitations agricoles et forestières et leurs dépendances qui occupent au moins 50 salariés.",
+        "Le comité de sécurité et d'hygiène doit établir un rapport annuel à la fin de chaque année grégorienne sur l'évolution des risques professionnels dans l'entreprise. Ce rapport, dont le modèle est fixé par voie réglementaire52, doit être adressé par l'employeur à l'agent chargé de l'inspection du travail et au médecin chargé de l'inspection du travail au plus tard dans les 90 jours qui suivent l'année au titre de laquelle il a été établi.",
+        "Sont consignés sur un registre spécial qui doit être tenu à la disposition des agents chargés de l'inspection du travail et du médecin chargé de l'inspection du travail: 1. les procès-verbaux des réunions du comité de sécurité et d'hygiène en cas d'accidents graves; 2. le rapport annuel sur l'évolution des risques professionnels dans l'entreprise; 3. le programme annuel de prévention contre les risques professionnels.",
+        "Un service médical du travail indépendant doit être créé auprès: 1. des entreprises industrielles, commerciales et d'artisanat ainsi que des exploitations agricoles et forestières et leurs dépendances lorsqu'elles occupent cinquante salariés au moins; 2. des entreprises industrielles, commerciales et d'artisanat ainsi que des exploitations agricoles et forestières et leurs dépendances et employeurs effectuant des travaux exposant les salariés au risque de maladies professionnelles, telles que définies par la législation relative à la réparation des accidents du travail et des maladies professionnelles.",
+        "Le comité de sécurité et d'hygiène se réunit sur convocation de son président une fois chaque trimestre et chaque fois qu'il est nécessaire. Il doit également se réunir à la suite de tout accident ayant entraîné ou qui aurait pu entraîner des conséquences graves. Les réunions ont lieu dans l'entreprise dans un local approprié et, autant que possible, pendant les heures de travail. Le temps passé aux réunions est rémunéré comme temps de travail effectif."
+      ],
+      "timings": {
+        "bm25_search": 3.03,
+        "prompt_build": 0.11,
+        "generation": 4488.0,
+        "citation_check": 0.15
+      },
+      "total_ms": 4491.29,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1192,
+        "completion_tokens": 43,
+        "duration_s": 4.488,
+        "total_duration_s": 1.908,
+        "load_duration_s": 0.034
+      }
+    },
+    {
+      "id": "q13",
+      "question": "Le harcèlement sexuel commis par l'employeur constitue-t-il une faute grave, et quelles en sont les conséquences pour le salarié qui quitte son travail ?",
+      "ground_truth": "Le harcèlement sexuel figure parmi les fautes graves commises par l'employeur ou le chef d'établissement à l'encontre du salarié, avec l'insulte grave, la violence ou l'agression et l'incitation à la débauche. Le fait pour le salarié de quitter son travail en raison de l'une de ces fautes est assimilé à un licenciement abusif lorsqu'il est établi que l'employeur a commis la faute (article 40).",
+      "relevant_articles": [
+        40
+      ],
+      "lang": "fr",
+      "category": "factual",
+      "mode": "bm25",
+      "answer": "Oui, le harcèlement sexuel commis par l'employeur constitue une faute grave [Article 40]. Le salarié qui quitte son travail en raison de cette faute grave est considéré comme licencié abusivement [Article 40].  \n\nSources : Article 40, Article 40",
+      "refusal": false,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [
+          40
+        ],
+        "supported": [
+          40
+        ],
+        "unsupported": [],
+        "relevant": [
+          40
+        ],
+        "missing_relevant": [],
+        "citation_precision": 1.0,
+        "citation_coverage": 1.0
+      },
+      "retrieved_articles": [
+        40,
+        13,
+        293,
+        39,
+        339
+      ],
+      "contexts": [
+        "Sont considérées comme fautes graves commises par l'employeur, le chef de l'entreprise ou de l'établissement à l'encontre du salarié: 1. l'insulte grave; 2. la pratique de toute forme de violence ou d'agression dirigée contre le salarié; 3. le harcèlement sexuel; 4. l'incitation à la débauche. Est assimilé à un licenciement abusif, le fait pour le salarié de quitter son travail en raison de l'une des fautes énumérées au présent article, lorsqu'il est établi que l'employeur a commis l'une de ces fautes.",
+        "La période d'essai est la période pendant laquelle chacune des parties peut rompre volontairement le contrat de travail, sans préavis ni indemnité. Toutefois, après au moins une semaine de travail, la rupture de la période d'essai non motivée par la faute grave du salarié, ne peut avoir lieu qu'en donnant l'un des délais de préavis suivants: - deux jours avant la rupture s'il est payé à la journée, à la semaine ou à la quinzaine; - huit jours avant la rupture s'il est payé au mois. Si, après l'expiration de la période d'essai, le salarié vient à être licencié sans qu'il ait commis de faute grave, celui-ci doit bénéficier d'un délai de préavis qui ne peut être inférieur à huit jours.",
+        "Le fait pour les salariés, dûment informés selon les modalités prévues par l'article 289 ci-dessus, de ne pas se conformer aux prescriptions particulières relatives à la sécurité ou à l'hygiène pour l'exécution de certains travaux dangereux au sens de la présente loi et de la réglementation prise pour son application, constitue une faute grave pouvant entraîner le licenciement sans préavis, ni indemnité de licenciement, ni dommages-intérêts.",
+        "Sont considérées comme fautes graves pouvant provoquer le licenciement du salarié: 1. le délit portant atteinte à l'honneur, à la confiance ou aux bonnes moeurs ayant donné lieu à un jugement définitif privatif de liberté; 2. la divulgation d'un secret professionnel ayant causé un préjudice à l'entreprise; 3. Le fait de commettre les actes suivants à l'intérieur de l'établissement ou pendant le travail: 4. le vol; 5. l'abus de confiance; 6. l'ivresse publique; 7. la consommation de stupéfiants; 8. l'agression corporelle; 9. l'insulte grave; 10. le refus délibéré et injustifié du salarié d'exécuter un travail de sa compétence; 11. l'absence non justifiée du salarié pour plus de quatre jours ou de huit demi-journées pendant une période de douze mois; 12. la détérioration grave des équipements, des machines ou des matières premières causée délibérément par le salarié ou à la suite d'une négligence grave de sa part; 13. la faute du salarié occasionnant un dommage matériel considérable à l'employeur; 14. l'inobservation par le salarié des instructions à suivre pour garantir la sécurité du travail ou de l'établissement ayant causé un dommage considérable; 15. l'incitation à la débauche; 16. toute forme de violence ou d'agression dirigée contre un salarié, l'employeur ou son représentant portant atteinte au fonctionnement de l'entreprise.",
+        "Le comité de sécurité et d'hygiène se réunit sur convocation de son président une fois chaque trimestre et chaque fois qu'il est nécessaire. Il doit également se réunir à la suite de tout accident ayant entraîné ou qui aurait pu entraîner des conséquences graves. Les réunions ont lieu dans l'entreprise dans un local approprié et, autant que possible, pendant les heures de travail. Le temps passé aux réunions est rémunéré comme temps de travail effectif."
+      ],
+      "timings": {
+        "bm25_search": 4.14,
+        "prompt_build": 0.6,
+        "generation": 5372.56,
+        "citation_check": 0.11
+      },
+      "total_ms": 5377.41,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1591,
+        "completion_tokens": 72,
+        "duration_s": 5.372,
+        "total_duration_s": 2.685,
+        "load_duration_s": 0.024
+      }
+    },
+    {
+      "id": "q14",
+      "question": "ما هي المدة القانونية للعمل الأسبوعية بالنسبة للأجراء في الأنشطة غير الفلاحية؟",
+      "ground_truth": "تحدد في الأنشطة غير الفلاحية مدة الشغل العادية في 2288 ساعة في السنة أو 44 ساعة في الأسبوع، مع إمكانية توزيع المدة السنوية الإجمالية على السنة بشرط ألا تتجاوز مدة العمل العادية عشر ساعات في اليوم (المادة 184).",
+      "relevant_articles": [
+        184
+      ],
+      "lang": "ar",
+      "category": "cross_lingual",
+      "mode": "bm25",
+      "answer": "لا يمكنني الإجابة على هذا السؤال انطلاقا من مقتطفات مدونة الشغل المتوفرة.",
+      "refusal": true,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [],
+        "supported": [],
+        "unsupported": [],
+        "relevant": [
+          184
+        ],
+        "missing_relevant": [
+          184
+        ],
+        "citation_precision": 0.0,
+        "citation_coverage": 0.0
+      },
+      "retrieved_articles": [],
+      "contexts": [],
+      "timings": {
+        "bm25_search": 2.21
+      },
+      "total_ms": 2.21,
+      "llm": {}
+    },
+    {
+      "id": "q15",
+      "question": "Quel est le taux de la cotisation CNSS pour les allocations familiales en 2024 ?",
+      "ground_truth": "Le Code du travail ne fixe pas les taux de cotisation de la CNSS : ces taux relèvent du régime de sécurité sociale (loi n° 98-15 relative à la CNSS). Le corpus ne contient donc pas la réponse.",
+      "relevant_articles": [],
+      "lang": "fr",
+      "category": "insufficient",
+      "mode": "bm25",
+      "answer": "Je ne peux pas répondre à cette question à partir des extraits du Code du travail fournis.",
+      "refusal": true,
+      "forced_refusal": false,
+      "citations": {
+        "cited": [],
+        "supported": [],
+        "unsupported": [],
+        "relevant": [],
+        "missing_relevant": [],
+        "citation_precision": 0.0,
+        "citation_coverage": 0.0
+      },
+      "retrieved_articles": [
+        202,
+        493,
+        348,
+        402,
+        71
+      ],
+      "contexts": [
+        "La rémunération des heures supplémentaires est calculée tant sur le salaire que sur ses accessoires, à l'exclusion: 1. des allocations familiales; 2. des pourboires, sauf pour le personnel rémunéré exclusivement au pourboire; 3. des indemnités qui constituent un remboursement de frais ou de dépenses engagés par le salarié en raison de son travail.",
+        "Les redevances réclamées par les agences artistiques sont supportées exclusivement par les employeurs, aucune rétribution n'étant versée par les personnes employées. mis à la charge du salarié bénéficiaire du contrat de travail à l’étranger; Bulletin Officiel n°5540 du 19 Joumada II 1428 (5 Juillet 2007), p. 905. Le montant de la redevance ne peut être supérieur à: 1. 2% du cachet de l'artiste pour une période d'engagement ne dépassant pas 15 jours; 2. 5% du cachet de l'artiste pour une période d'engagement comprise entre 15 jours et un mois; 3. 10% du cachet de l'artiste pour une durée d'engagement supérieure à un mois. Des taux plus élevés peuvent, toutefois, être réclamés par les agences pour les engagements d'une durée inférieure à un mois lorsque l'artiste perçoit un cachet journalier supérieur à deux fois le salaire minimum légal mensuel sans que ce taux puisse être supérieur à 10%.",
+        "Les heures de travail perdues et non rémunérées, en cas d'interruption collective du travail dans une entreprise résultant de causes accidentelles ou d'un cas de force majeure doivent, lorsqu'elles sont récupérées, être payées au taux normal, sauf dispositions plus favorables pour le salarié.",
+        "Tout membre d'un syndicat professionnel peut s'en retirer à tout instant, nonobstant toute clause contraire, sans préjudice du droit, pour le syndicat professionnel, de réclamer le montant des cotisations afférentes aux six mois qui suivent la décision de l'intéressé. Chapitre Il: De la personnalité morale des syndicats professionnels",
+        "Dans chaque catégorie professionnelle, les licenciements autorisés interviennent dans chaque établissement de l'entreprise, en tenant compte des éléments ci-après: 1. l'ancienneté; 2. la valeur professionnelle; 3. les charges familiales. Les salariés licenciés bénéficient d'une priorité de réembauchage dans les conditions prévues à l'article 508 ci-dessous."
+      ],
+      "timings": {
+        "bm25_search": 1.63,
+        "prompt_build": 0.11,
+        "generation": 4921.96,
+        "citation_check": 0.14
+      },
+      "total_ms": 4923.84,
+      "llm": {
+        "model": "qwen3:8b",
+        "prompt_tokens": 1281,
+        "completion_tokens": 53,
+        "duration_s": 4.922,
+        "total_duration_s": 2.215,
+        "load_duration_s": 0.027
+      }
+    }
+  ]
+}

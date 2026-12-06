@@ -1,0 +1,88 @@
+# =============================================================================
+# Configuration de l'assistant RAG — Code du travail marocain (loi 65-99)
+# Toutes les valeurs peuvent être surchargées par variables d'environnement
+# (voir .env.example) : RAG_MODE, RAG_LLM_MODEL, OLLAMA_BASE_URL, RAG_TOP_K…
+# =============================================================================
+
+corpus:
+  - path: data/raw/code_travail_fr.pdf
+    doc_id: code_travail_fr
+    lang: fr
+    title: "Code du travail marocain (loi n° 65-99), version consolidée au 26 octobre 2011"
+
+index_dir: data/index
+chunks_path: data/processed/chunks.jsonl
+ingest_report: data/processed/ingest_report.json
+
+# --- Partie A : découpage -----------------------------------------------------
+chunking:
+  max_chars: 1400        # un article = un chunk tant qu'il tient ; au-delà on découpe par phrases
+  overlap_chars: 180     # recouvrement des sous-chunks d'un même article
+  min_chars: 40
+
+# --- Embeddings (multilingue obligatoire) -------------------------------------
+embedding:
+  provider: ollama       # ollama | openai | hashing
+  model: bge-m3          # 1024 dims, 100+ langues (arabe inclus), via Ollama
+  base_url: http://localhost:11434
+  batch_size: 16
+  timeout: 300
+  cache_path: data/processed/embedding_cache.sqlite
+
+# --- LLM de génération --------------------------------------------------------
+llm:
+  provider: ollama       # ollama | openai | extractive
+  model: qwen3:8b
+  base_url: http://localhost:11434
+  temperature: 0.0
+  top_p: 0.9
+  num_ctx: 8192
+  max_tokens: 700
+  seed: 42               # reproductibilité
+  think: false           # Qwen3 : désactive le raisonnement pour la génération RAG
+  timeout: 600
+
+# --- Partie B : récupération --------------------------------------------------
+retrieval:
+  mode: hybrid+rerank    # dense | bm25 | hybrid | hybrid+rerank
+  top_k_dense: 10
+  top_k_bm25: 10
+  top_k_final: 5
+  rrf_k: 60              # constante de fusion Reciprocal Rank Fusion
+  rerank:
+    enabled: true
+    provider: cross-encoder   # cross-encoder | llm | none (repli automatique sur llm)
+    model: BAAI/bge-reranker-v2-m3
+    candidates: 15
+    top_n: 5
+
+# --- Partie C : évaluation ----------------------------------------------------
+evaluation:
+  golden_set: data/golden_set.jsonl
+  top_k: 5
+  ragas_max_workers: 1
+  ragas_timeout: 600
+  judge_provider: ollama
+  judge_model: qwen3:8b
+  judge_base_url: http://localhost:11434
+  results_dir: results
+
+# --- Bonus : traçage OpenTelemetry -------------------------------------------
+tracing:
+  enabled: true
+  exporter: jsonl        # jsonl | console | otlp | none
+  jsonl_path: results/traces.jsonl
+  otlp_endpoint: http://localhost:4318/v1/traces
+  service_name: codtravail-rag
+
+# --- API ----------------------------------------------------------------------
+serving:
+  host: 127.0.0.1
+  port: 8000
+  max_history_turns: 3
+
+# Refus honnête : si la réponse ne contient aucune citation valide, on la remplace
+# par une réponse de refus (garde-fou anti-hallucination).
+require_citation: true
+refusal_string_fr: "Je ne peux pas répondre à cette question à partir des extraits du Code du travail fournis."
+refusal_string_ar: "لا يمكنني الإجابة على هذا السؤال انطلاقا من مقتطفات مدونة الشغل المتوفرة."

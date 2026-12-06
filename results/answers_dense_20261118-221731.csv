@@ -1,0 +1,44 @@
+﻿id,question,category,relevant_articles,retrieved_articles,refusal,answer,citation_precision,citation_coverage
+q01,Quelle est la durée du congé annuel payé dont bénéficie un salarié après six mois de service continu ?,factual,231,231|251|253|237|240,False,"Un salarié ayant six mois de service continu dans la même entreprise ou chez le même employeur bénéficie d'un congé annuel payé dont la durée est de un jour et demi de travail effectif par mois de service. Pour les salariés âgés de moins de dix-huit ans, la durée est de deux jours de travail effectif par mois de service.
+
+Sources : Article 231, Article 237",1.0,1.0
+q02,"De combien la durée du congé annuel payé est-elle augmentée avec l'ancienneté, et quelle est la limite ?",factual,232,232|234|235|240|259,False,"La durée du congé annuel payé est augmentée à raison d'un jour et demi de travail effectif par période entière, continue ou non, de cinq années de service. Cependant, cette augmentation ne peut pas porter la durée totale du congé à plus de trente jours de travail effectif.
+
+Sources : Article 232, Article 234",1.0,1.0
+q03,"Quelle est la durée de la période d'essai pour un cadre, un employé et un ouvrier en contrat à durée indéterminée ?",factual,14,14|13|502|52|438,False,"La période d'essai pour un cadre est de trois mois, pour un employé de un mois et demi, et pour un ouvrier de quinze jours.  
+Sources : Article 14, Article 13",1.0,1.0
+q04,Quelle est la durée du congé de maternité prévue par le Code du travail ?,factual,152,152|154|156|269|161,False,"La durée du congé de maternité prévue par le Code du travail est de quatorze semaines, sauf stipulations plus favorables. [Article 152]
+
+Sources : Article 152",1.0,1.0
+q05,Quelle est la durée normale de travail des salariés dans les activités non agricoles ?,factual,184,184|349|201|190|185,False,"La durée normale de travail des salariés dans les activités non agricoles est fixée à 44 heures par semaine ou 2288 heures par année.  
+
+Sources : Article 184, Article 349",1.0,1.0
+q06,"Quelles majorations de salaire s'appliquent aux heures supplémentaires effectuées de jour, de nuit et pendant le jour de repos hebdomadaire ?",multi_article,201,201|202|224|225|197,False,"Les heures supplémentaires effectuées entre 6 heures et 21 heures (activités non agricoles) ou entre 5 heures et 20 heures (activités agricoles) donnent lieu à une majoration de 25%. Les heures supplémentaires effectuées entre 21 heures et 6 heures (activités non agricoles) ou entre 20 heures et 5 heures (activités agricoles) bénéficient d'une majoration de 50%. Si ces heures sont effectuées le jour du repos hebdomadaire, la majoration est portée respectivement à 50% et 100%.  
+
+Sources : Article 201, Article 201",1.0,1.0
+q07,Après quelle durée de travail le salarié a-t-il droit à l'indemnité de licenciement et quel est le barème par année d'ancienneté ?,multi_article,52|53,53|351|60|55|52,False,"Le salarié a droit à l'indemnité de licenciement après six mois de travail dans la même entreprise [Article 52]. Le barème est le suivant : 96 heures de salaire pour les cinq premières années d'ancienneté ; 144 heures pour la période d'ancienneté allant de 6 à 10 ans ; 192 heures pour la période d'ancienneté allant de 11 à 15 ans ; 240 heures pour la période d'ancienneté dépassant 15 ans.
+
+Sources : Article 52, Article 53",1.0,1.0
+q08,"En cas de faute grave, l'employeur peut-il licencier le salarié sans préavis ni indemnité ?",factual,61,40|293|61|39|13,False,"Oui, en cas de faute grave, l'employeur peut licencier le salarié sans préavis ni indemnité. Cela est prévu par les articles 336 [Article 61] et 336 [Article 40], qui stipulent que le licenciement peut avoir lieu sans préavis, ni indemnité ni versement de dommages-intérêts.  
+
+Sources : Article 61, Article 40",0.6667,1.0
+q09,Quelles garanties le salarié doit-il avoir avant d'être licencié pour un motif disciplinaire ?,factual,62,62|63|293|64|67,False,"Le salarié doit être entendu par l'employeur ou le représentant de celui-ci, en présence du délégué des salariés ou du représentant syndical qu'il choisit lui-même, dans un délai ne dépassant pas huit jours à compter de la date de constatation de l'acte lui imputé. Un procès-verbal est dressé par l'administration de l'entreprise, signé par les deux parties, et une copie en est délivrée au salarié. [Article 62]
+
+Sources : Article 62",1.0,1.0
+q10,Dans quel délai l'employeur doit-il délivrer le certificat de travail au salarié qui quitte l'entreprise ?,factual,72,72|160|341|271|246,False,"L'employeur doit délivrer le certificat de travail au salarié dans un délai maximum de huit jours à la cessation du contrat de travail.  
+
+Sources : Article 72",1.0,1.0
+q11,Quel est l'âge minimum pour qu'un mineur puisse être employé dans une entreprise ?,factual,143,143|145|147|148|180,False,"L'âge minimum pour qu'un mineur puisse être employé dans une entreprise est de quinze ans révolus. Cependant, pour les mineurs de moins de 18 ans, un autorisation écrite préalable est requise.  
+
+Sources : Article 143, Article 145",1.0,1.0
+q12,À partir de combien de salariés un comité de sécurité et d'hygiène doit-il être créé dans l'entreprise ?,factual,336,336|337|338|342|339,False,"Un comité de sécurité et d'hygiène doit être créé dans les entreprises qui occupent au moins 50 salariés.  
+
+Sources : Article 336",1.0,1.0
+q13,"Le harcèlement sexuel commis par l'employeur constitue-t-il une faute grave, et quelles en sont les conséquences pour le salarié qui quitte son travail ?",factual,40,40|39|293|37|42,False,"Oui, le harcèlement sexuel commis par l'employeur constitue une faute grave. Le salarié qui quitte son travail en raison de cette faute grave peut être considéré comme ayant rompu abusivement son contrat de travail, ce qui peut entraîner des conséquences juridiques pour l'employeur. [Article 40]
+
+Sources : Article 40",1.0,1.0
+q14,ما هي المدة القانونية للعمل الأسبوعية بالنسبة للأجراء في الأنشطة غير الفلاحية؟,cross_lingual,184,184|349|200|201|214,False,"المدة القانونية للعمل الأسبوعية بالنسبة للأجراء في الأنشطة غير الفلاحية هي 44 ساعة أسبوعياً. [المادة 184]  
+المدة اليومية لا تتجاوز 10 ساعات، مع مراعاة التفاصيل المتعلقة بالتقسيم الزمني. [المادة 184]  
+
+المصادر: المادة 184",1.0,1.0
+q15,Quel est le taux de la cotisation CNSS pour les allocations familiales en 2024 ?,insufficient,,482|390|387|350|165,True,Je ne peux pas répondre à cette question à partir des extraits du Code du travail fournis.,0.0,0.0

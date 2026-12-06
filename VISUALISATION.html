@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Pipeline — Visual Overview</title>
+<style>
+  :root{
+    --build:#f59e0b;  --build-bg:#fffbeb;
+    --retr:#10b981;   --retr-bg:#ecfdf5;
+    --gen:#8b5cf6;    --gen-bg:#f5f3ff;
+    --ver:#ef4444;    --ver-bg:#fef2f2;
+    --eval:#0ea5e9;   --eval-bg:#f0f9ff;
+    --ink:#0f172a;    --muted:#64748b;    --line:#cbd5e1;
+    --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:32px 24px 64px;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:#f1f5f9; color:var(--ink); line-height:1.45;
+  }
+  .wrap{max-width:1180px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header.top{
+    background:linear-gradient(135deg,#0f172a 0%,#1e293b 60%,#334155 100%);
+    color:#fff;border-radius:16px;padding:26px 30px;margin-bottom:22px;
+    box-shadow:0 10px 30px rgba(15,23,42,.25);
+  }
+  header.top h1{margin:0 0 6px;font-size:27px;letter-spacing:-.4px}
+  header.top p{margin:0;color:#cbd5e1;font-size:14.5px;max-width:760px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:4px 11px;border-radius:999px;font-size:12.5px;color:#e2e8f0}
+  .badge b{color:#fff}
+
+  /* ---------- legend ---------- */
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:24px;font-size:13px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:7px}
+  .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+  /* ---------- section ---------- */
+  section{background:var(--card);border:1px solid #e2e8f0;border-radius:16px;
+    padding:24px 26px 28px;margin-bottom:24px;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:19px;letter-spacing:-.2px}
+  .pill{font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px}
+  .sec-sub{margin:2px 0 22px;color:var(--muted);font-size:13.5px;max-width:840px}
+
+  /* ---------- flow ---------- */
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .node{
+    background:#fff;border:2px solid var(--line);border-radius:11px;
+    padding:10px 13px;min-width:132px;max-width:190px;position:relative;
+    box-shadow:0 1px 4px rgba(15,23,42,.07);
+  }
+  .node .n-label{font-size:13.5px;font-weight:700;line-height:1.25}
+  .node .n-sub{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+  .node .n-why{font-size:11px;color:#475569;margin-top:7px;padding-top:6px;
+    border-top:1px dashed #e2e8f0;font-style:italic;line-height:1.35}
+  .node.accent{border-color:var(--c);background:var(--bg)}
+  .node.accent .n-label{color:var(--c)}
+
+  .arrow{display:flex;align-items:center;justify-content:center;width:34px;
+    color:#94a3b8;font-size:19px;flex:none;align-self:center}
+  .arrow small{font-size:9px;position:absolute;transform:translateY(15px);
+    color:var(--muted);white-space:nowrap;letter-spacing:.3px}
+
+  /* stage band = a group of nodes sharing one colour */
+  .band{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;
+    background:var(--bg);border:1.5px dashed var(--c);border-radius:13px;padding:13px 14px}
+  .band-title{font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--c);margin-bottom:9px}
+  .band .node{max-width:210px}
+
+  .row{display:flex;flex-wrap:wrap;gap:0;align-items:stretch}
+  .vsep{width:1px;background:#e2e8f0;margin:0 18px}
+
+  /* ---------- fork / merge (hybrid search) ---------- */
+  .fork{display:grid;grid-template-columns:auto 46px auto 46px auto;
+    align-items:stretch;gap:0;margin:4px 0}
+  .fork-start{grid-column:1;grid-row:1 / span 2}
+  .fork-a{grid-column:3;grid-row:1}
+  .fork-b{grid-column:3;grid-row:2}
+  .fork-end{grid-column:5;grid-row:1 / span 2}
+  .rail{grid-column:2;grid-row:1 / span 2;position:relative;align-self:stretch;min-height:96px}
+  .rail::before{content:"";position:absolute;left:50%;top:25%;bottom:25%;
+    width:2px;background:var(--line);transform:translateX(-50%)}
+  .rail.l::after{content:"";position:absolute;left:0;right:50%;top:50%;
+    height:2px;background:var(--line)}
+  .rail.r::before{top:25%;bottom:25%}
+  .rail.r::after{content:"";position:absolute;left:50%;right:0;top:50%;
+    height:2px;background:var(--line)}
+  .rail .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:#fff;border:1px solid var(--line);border-radius:6px;
+    font-size:9.5px;font-weight:800;padding:2px 6px;color:var(--muted);z-index:2}
+  .rail.r .tag{top:50%}
+  .fork .node{min-height:74px;display:flex;flex-direction:column;justify-content:center}
+  /* ---------- decision ---------- */
+  .decide{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:var(--ver-bg);border:1.5px dashed var(--ver);border-radius:13px;padding:14px 16px}
+  .diamond{
+    width:150px;height:150px;flex:none;background:#fff;border:2.5px solid var(--ver);
+    transform:rotate(45deg);border-radius:14px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 3px 10px rgba(239,68,68,.2)
+  }
+  .diamond span{transform:rotate(-45deg);font-size:12.5px;font-weight:800;text-align:center;
+    line-height:1.3;padding:0 6px}
+  .branch-out{display:flex;flex-direction:column;gap:12px;flex:1;min-width:250px}
+  .out{background:#fff;border-radius:10px;padding:10px 13px;border-left:5px solid var(--line);
+    font-size:13px}
+  .out b{display:block;font-size:13.5px;margin-bottom:2px}
+  .out.yes{border-left-color:var(--retr)}
+  .out.no{border-left-color:var(--ver)}
+  .out code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px}
+
+  /* ---------- metrics ---------- */
+  table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}
+  th,td{border:1px solid #e2e8f0;padding:7px 10px;text-align:left}
+  th{background:#f8fafc;font-size:12px;letter-spacing:.3px}
+  td.num{font-variant-numeric:tabular-nums;font-weight:600}
+  .best{background:#ecfdf5;color:#047857;font-weight:800}
+  .warn{background:#fff7ed;color:#c2410c;font-weight:700}
+
+  .note{background:#f8fafc;border-left:4px solid var(--line);padding:11px 15px;
+    border-radius:0 8px 8px 0;font-size:13px;color:#334155;margin-top:18px}
+  .note b{color:var(--ink)}
+
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:15px 17px}
+  .kpi h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+  .kpi .big{font-size:31px;font-weight:800;letter-spacing:-1px}
+  .kpi .cap{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:8px}
+  @media (max-width:820px){
+    .fork{grid-template-columns:1fr;gap:10px}
+    .fork-start,.fork-a,.fork-b,.fork-end{grid-column:1;grid-row:auto}
+    .rail{display:none}
+    .flow{flex-direction:column}
+    .arrow{width:100%;height:26px;transform:rotate(90deg)}
+    .diamond{width:120px;height:120px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>How the RAG assistant works — one picture</h1>
+  <p>Question in French or Arabic → retrieve articles from the Moroccan Labour Code →
+     generate an answer <b>that must cite the article it came from</b> → verify the citation,
+     or refuse. Everything runs locally (Ollama), no API key.</p>
+  <div class="badges">
+    <span class="badge"><b>206</b> page PDF</span>
+    <span class="badge"><b>588</b> articles</span>
+    <span class="badge"><b>610</b> chunks</span>
+    <span class="badge"><b>1024-d</b> vectors</span>
+    <span class="badge"><b>4</b> retrieval modes</span>
+    <span class="badge"><b>15</b> golden questions</span>
+    <span class="badge"><b>28</b> offline tests</span>
+    <span class="badge"><b>100 %</b> local</span>
+  </div>
+</header>
+
+<div class="legend">
+  <span><i class="dot" style="background:var(--build)"></i> 1 · Build <em>(offline, once)</em></span>
+  <span><i class="dot" style="background:var(--retr)"></i> 2 · Retrieve <em>(per question)</em></span>
+  <span><i class="dot" style="background:var(--gen)"></i> 3 · Generate</span>
+  <span><i class="dot" style="background:var(--ver)"></i> 4 · Verify or refuse</span>
+  <span><i class="dot" style="background:var(--eval)"></i> 5 · Evaluate &amp; improve</span>
+</div>
+
+<!-- ================= 1. BUILD ================= -->
+<section>
+  <div class="sec-head">
+    <span class="pill" style="background:var(--build-bg);color:#b45309">Step 1 · Build</span>
+    <h2>Turning a PDF into a searchable index</h2>
+    <span class="pill" style="background:#f1f5f9;color:var(--muted)">runs once · offline</span>
+  </div>
+  <p class="sec-sub">Nothing here touches a language model. It is deterministic, cached and
+    reproducible — the SHA-256 of the PDF is verified before anything is indexed.</p>
+
+  <div class="band" style="--c:var(--build);--bg:var(--build-bg)">
+    <div class="band-title">Ingestion pipeline</div>
+    <div class="flow">
+
+      <div class="node accent" style="--c:var(--build);--bg:var(--build-bg)">
+        <div class="n-label">📄 PDF source</div>
+        <div class="n-sub">code_travail_fr.pdf · 206 pages</div>
+        <div class="n-why">Downloaded + SHA-256 checked, so a swapped file fails loudly.</div>
+      </div>
+      <div class="arrow">→</div>
+
+      <div class="node accent" style="--c:var(--build);--bg:var(--build-bg)">
+        <div class="n-label">🧹 Clean text</div>
+        <div class="n-sub">page numbers, footnotes, ligatures, hyphenation</div>
+        <div class="n-why">Otherwise ~30 % of indexed text is noise.</div>
+      </div>
+      <div class="arrow">→</div>
+
+      <div class="node accent" style="--c:var(--build);--bg:var(--build-bg)">
+        <div class="n-label">🧭 Detect structure</div>
+        <div class="n-sub">“Article N” + breadcrumb Livre › Titre › Chapitre</div>
+        <div class="n-why">Legal text is self-referential; the article is the unit of meaning.</div>
+      </div>
+      <div class="arrow">→</div>
+
+      <div class="node accent" style="--c:var(--build);--bg:var(--build-bg)">
+        <div class="n-label">✂️ Chunk</div>
+        <div class="n-sub">1 article = 1 chunk · 588 → 610</div>
+        <div class="n-why">Makes <b>chunk → citation bijective</b>, so checking is exact.</div>
+      </div>
+
+      <div class="arrow" style="width:44px">→</div>
+
+      <!-- two indexes produced from the same chunks -->
+      <div class="fork" style="margin:0">
+        <div class="node fork-start accent" style="--c:var(--build);--bg:var(--build-bg)">
+          <div class="n-label">610 chunks</div>
+          <div class="n-sub">text + metadata (article, section, pages)</div>
+        </div>
+        <div class="rail l"></div>
+        <div class="node fork-a accent" style="--c:var(--build);--bg:var(--build-bg)">
+          <div class="n-label">🧠 bge-m3 → FAISS</div>
+          <div class="n-sub">neural vectors, cosine, exact search 0.6 ms</div>
+        </div>
+        <div class="node fork-b accent" style="--c:var(--build);--bg:var(--build-bg)">
+          <div class="n-label">🔤 Tokenizer → BM25</div>
+          <div class="n-sub">keyword statistics, FR + AR, 3 ms</div>
+        </div>
+        <div class="rail r"><span class="tag">2 indexes</span></div>
+        <div class="node fork-end accent" style="--c:var(--build);--bg:var(--build-bg)">
+          <div class="n-label">💾 data/index/</div>
+          <div class="n-sub">index.faiss · bm25.pkl · chunks.jsonl</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="note"><b>Why two indexes?</b> They fail in complementary ways. The neural one
+    understands paraphrase and crosses languages (Arabic → French); the lexical one is
+    perfect on exact legal terms but returns <b>nothing</b> when the question shares no words
+    with the article. Keeping both is what makes the hybrid mode work.</div>
+</section>
+
+<!-- ================= 2. ASK ================= -->
+<section>
+  <div class="sec-head">
+    <span class="pill" style="background:var(--retr-bg);color:#047857">Steps 2–4 · Ask</span>
+    <h2>Answering one question, end to end</h2>
+    <span class="pill" style="background:#f1f5f9;color:var(--muted)">~5 s (dense) · ~13 s (rerank)</span>
+  </div>
+  <p class="sec-sub">One question travels through five coloured stages. Every box is timed by
+    an OpenTelemetry span, so any slowdown can be pointed at precisely.</p>
+
+  <!-- RETRIEVE -->
+  <div class="band" style="--c:var(--retr);--bg:var(--retr-bg)">
+    <div class="band-title">2 · Retrieve — two paths, fused</div>
+
+    <div class="fork">
+      <div class="node fork-start accent" style="--c:var(--retr);--bg:var(--retr-bg)">
+        <div class="n-label">💬 Question</div>
+        <div class="n-sub">FR or AR · language auto-detected</div>
+        <div class="n-why">Follow-ups are rewritten first (“Et le préavis ?” → full question).</div>
+      </div>
+      <div class="rail l"></div>
+      <div class="node fork-a accent" style="--c:var(--retr);--bg:var(--retr-bg)">
+        <div class="n-label">🧠 Dense path</div>
+        <div class="n-sub">embed question → FAISS → top 10</div>
+        <div class="n-why">Catches synonyms &amp; Arabic queries.</div>
+      </div>
+      <div class="node fork-b accent" style="--c:var(--retr);--bg:var(--retr-bg)">
+        <div class="n-label">🔤 Lexical path</div>
+        <div class="n-sub">BM25 → top 10</div>
+        <div class="n-why">Catches exact terms like “indemnité de licenciement”.</div>
+      </div>
+      <div class="rail r"><span class="tag">fusion</span></div>
+      <div class="node fork-end accent" style="--c:var(--retr);--bg:var(--retr-bg)">
+        <div class="n-label">⚖️ RRF (k=60)</div>
+        <div class="n-sub">merges by <i>rank</i> only → 15 candidates</div>
+        <div class="n-why">Cosine ∈ [-1,1] and BM25 ∈ [0,30] aren’t comparable — ranks are.</div>
+      </div>
+    </div>
+
+    <div class="flow" style="margin-top:14px">
+      <div class="node accent" style="--c:var(--retr);--bg:var(--retr-bg)">
+        <div class="n-label">🎯 Cross-encoder rerank</div>
+        <div class="n-sub">bge-reranker-v2-m3 · 15 → top 5</div>
+        <div class="n-why">Reads query+passage together → true relevance. Costs ~8 s on CPU.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node accent" style="--c:var(--retr);--bg:var(--retr-bg)">
+        <div class="n-label">📦 Top-5 extracts</div>
+        <div class="n-sub">each labelled “Article 231 — Livre II › …”</div>
+        <div class="n-why">Labelled context is what makes citation possible later.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node" style="border-color:#cbd5e1">
+        <div class="n-label">⏱ Where time goes</div>
+        <div class="n-sub">rerank 7.9 s (59 %) · generation 5.5 s (41 %)<br>
+          search 0.6 ms · fusion 0.1 ms</div>
+        <div class="n-why">Cost is all neural — a faster index would buy nothing.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GENERATE -->
+  <div class="band" style="--c:var(--gen);--bg:var(--gen-bg);margin-top:16px">
+    <div class="band-title">3 · Generate</div>
+    <div class="flow">
+      <div class="node accent" style="--c:var(--gen);--bg:var(--gen-bg)">
+        <div class="n-label">📝 Strict prompt</div>
+        <div class="n-sub">5 absolute rules, in the question’s language</div>
+        <div class="n-why">“Answer only from the extracts; cite [Article N] after each rule.”</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node accent" style="--c:var(--gen);--bg:var(--gen-bg)">
+        <div class="n-label">🤖 qwen3:8b</div>
+        <div class="n-sub">local · temperature 0 · seed 42 · think=false</div>
+        <div class="n-why">Deterministic, no outside knowledge, 2–5 sentences.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node accent" style="--c:var(--gen);--bg:var(--gen-bg)">
+        <div class="n-label">📄 Draft answer</div>
+        <div class="n-sub">“…30 jours de travail effectif. [Article 232]”</div>
+        <div class="n-why">Not trusted yet — it must be verified.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERIFY -->
+  <div class="band" style="--c:var(--ver);--bg:var(--ver-bg);margin-top:16px">
+    <div class="band-title">4 · Verify — the anti-hallucination guardrail</div>
+    <div class="decide">
+      <div class="diamond"><span>Any citation<br>found in the<br>retrieved context?</span></div>
+      <div class="branch-out">
+        <div class="out yes"><b>✅ Yes → serve the answer</b>
+          Citations extracted (FR <code>[Article 62]</code> and AR <code>[المادة 184]</code>),
+          checked against retrieved articles → precision, coverage, unsupported list,
+          plus a <code>Sources :</code> line.</div>
+        <div class="out no"><b>⛔ No → forced refusal</b>
+          The answer is <i>replaced</i> by the standard refusal and flagged
+          <code>forced_refusal=true</code>.
+          <span style="color:var(--muted)">“Je ne peux pas répondre à cette question à partir
+          des extraits du Code du travail fournis.”</span></div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px;border-left-color:var(--ver)">
+      <b>Why block it in code rather than trusting the prompt?</b> In law a fabricated source
+      is worse than no answer. Because chunks <i>are</i> articles, “cited” and “supported” are
+      exact notions — so this check is airtight about <b>existence</b>.
+      <b>Known limit:</b> it can’t tell whether the cited article actually <i>implies</i>
+      the sentence — that’s what RAGAS faithfulness and human review are for.</div>
+  </div>
+</section>
+
+<!-- ================= 3. EVALUATE ================= -->
+<section>
+  <div class="sec-head">
+    <span class="pill" style="background:var(--eval-bg);color:#0369a1">Step 5 · Evaluate</span>
+    <h2>Proving it works — and finding the real bug</h2>
+  </div>
+  <p class="sec-sub">15 hand-written reference questions, run through 4 retrieval modes.
+    Reference answers were written <i>after reading the extracted articles</i>, never from
+    general legal knowledge — otherwise we’d grade against our memory, not the corpus.</p>
+
+  <div class="flow">
+    <div class="node accent" style="--c:var(--eval);--bg:var(--eval-bg)">
+      <div class="n-label">🎯 Golden set</div>
+      <div class="n-sub">15 Q · 11 factual · 2 multi-article · 1 Arabic · 1 out-of-corpus</div>
+      <div class="n-why">The out-of-corpus one tests whether it inventes or refuses.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node accent" style="--c:var(--eval);--bg:var(--eval-bg)">
+      <div class="n-label">🔁 4 modes × 15 Q</div>
+      <div class="n-sub">dense · bm25 · hybrid · hybrid+rerank</div>
+      <div class="n-why">Same questions, same index → only the retrieval changes.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node accent" style="--c:var(--eval);--bg:var(--eval-bg)">
+      <div class="n-label">📊 Metrics</div>
+      <div class="n-sub">recall@5, MRR, citation precision/coverage, latency</div>
+      <div class="n-why">No LLM needed → fast and objective.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node accent" style="--c:var(--eval);--bg:var(--eval-bg)">
+      <div class="n-label">⚖️ RAGAS judge</div>
+      <div class="n-sub">qwen3:8b at temp 0 · 14 answerable Q</div>
+      <div class="n-why">Faithfulness, relevancy, context precision &amp; recall.</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="node accent" style="--c:var(--eval);--bg:var(--eval-bg)">
+      <div class="n-label">🩺 Diagnose</div>
+      <div class="n-sub">read the failing row in answers_*.csv</div>
+      <div class="n-why">Recall high + fidelity low ⇒ generation, not retrieval.</div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:20px">
+    <div class="kpi">
+      <h4>Retrieval &amp; citations — 15 questions</h4>
+      <table>
+        <tr><th>Metric</th><th>dense</th><th>bm25</th><th>hybrid</th><th>+rerank</th></tr>
+        <tr><td>recall@5</td><td class="num best">1.000</td><td class="num warn">0.857</td>
+            <td class="num best">1.000</td><td class="num best">1.000</td></tr>
+        <tr><td>MRR</td><td class="num">0.952</td><td class="num warn">0.750</td>
+            <td class="num">0.946</td><td class="num">0.952</td></tr>
+        <tr><td>citation precision</td><td class="num">0.911</td><td class="num">0.867</td>
+            <td class="num">0.933</td><td class="num">0.933</td></tr>
+        <tr><td>unsupported citations</td><td class="num warn">0.067</td><td class="num best">0.000</td>
+            <td class="num best">0.000</td><td class="num best">0.000</td></tr>
+        <tr><td>false refusals</td><td class="num">0.000</td><td class="num warn">0.071</td>
+            <td class="num">0.000</td><td class="num">0.000</td></tr>
+        <tr><td>mean latency</td><td class="num">5.3 s</td><td class="num">5.7 s</td>
+            <td class="num best">5.4 s</td><td class="num warn">13.3 s</td></tr>
+      </table>
+    </div>
+
+    <div class="kpi">
+      <h4>RAGAS — 14 answerable questions</h4>
+      <table>
+        <tr><th>Metric</th><th>hybrid+rerank</th><th>dense</th></tr>
+        <tr><td>context recall</td><td class="num best">0.964</td><td class="num">0.929</td></tr>
+        <tr><td>context precision</td><td class="num">0.910</td><td class="num">0.923</td></tr>
+        <tr><td>answer relevancy</td><td class="num">0.800</td><td class="num">0.799</td></tr>
+        <tr><td>faithfulness</td><td class="num warn">0.667</td><td class="num">0.721</td></tr>
+      </table>
+      <div class="cap" style="margin-top:10px;font-size:12.5px;color:var(--muted)">
+        <b>Read it this way:</b> recall 0.964 says the right article was in the context;
+        faithfulness 0.667 is partly a judge artifact (a provenance sentence like
+        “prévue à l’article 61” counts as unsupported even when the answer is verbatim).
+        The citation checker independently found <b>0</b> unsupported citations.</div>
+    </div>
+  </div>
+
+  <!-- the story of the fix -->
+  <div class="band" style="--c:var(--ver);--bg:var(--ver-bg);margin-top:20px">
+    <div class="band-title" style="color:var(--ver)">The single biggest win — a prompt bug, not a retrieval bug</div>
+    <div class="flow">
+      <div class="node" style="border-color:var(--ver);background:#fff">
+        <div class="n-label">😱 Symptom</div>
+        <div class="n-sub">recall@5 = 1.0, yet <b>21.4 % of questions refused</b></div>
+        <div class="n-why">Right article found, handed over, still refused.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node" style="border-color:var(--ver);background:#fff">
+        <div class="n-label">🔬 Diagnosis</div>
+        <div class="n-sub">Model wrote <code>[Article 1]</code> = the <b>extract</b> number</div>
+        <div class="n-why">Prompt said “N is the extract number” — ambiguous → verifier rejected good answers.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node" style="border-color:var(--ver);background:#fff">
+        <div class="n-label">🩹 Fix</div>
+        <div class="n-sub">Rewrote rule 2 with an explicit example</div>
+        <div class="n-why">“l’extrait [2] Article 336 se cite [Article 336]” — zero retrieval code.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="node" style="border-color:var(--retr);background:#fff">
+        <div class="n-label">✅ Measured gain</div>
+        <div class="n-sub">false refusals <b>21.4 % → 0 %</b><br>citation coverage <b>0.733 → 0.933</b></div>
+        <div class="n-why">In a guarded RAG, an ambiguous prompt rule is a bug.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cols" style="margin-top:20px">
+    <div class="kpi">
+      <h4>Cross-lingual proof — Arabic question, French corpus</h4>
+      <table>
+        <tr><th>System</th><th>hit@1</th><th>hit@5</th><th>MRR</th></tr>
+        <tr><td>bge-m3 <span style="color:var(--muted)">(multilingual)</span></td>
+            <td class="num best">0.60</td><td class="num best">1.00</td><td class="num best">0.750</td></tr>
+        <tr><td>sentence-camembert <span style="color:var(--muted)">(French only)</span></td>
+            <td class="num warn">0.00</td><td class="num warn">0.00</td><td class="num warn">0.000</td></tr>
+        <tr><td>BM25 <span style="color:var(--muted)">(lexical)</span></td>
+            <td class="num warn">0.00</td><td class="num warn">0.00</td><td class="num warn">0.000</td></tr>
+      </table>
+      <div class="cap" style="margin-top:9px;font-size:12.5px;color:var(--muted)">
+        Same 610 chunks for all three. A French-only encoder and BM25 both score
+        <b>zero</b> on Arabic — this is why the TP mandates a multilingual embedding model.</div>
+    </div>
+
+    <div class="kpi">
+      <h4>Honest refusal — the out-of-corpus question</h4>
+      <div style="font-size:13px;color:#334155">
+        <b>Q:</b> “What is the CNSS family-allowance rate in 2024?”<br><br>
+        <b>Answer:</b> <span style="color:var(--ver);font-weight:600">“Je ne peux pas répondre
+        à cette question à partir des extraits du Code du travail fournis.”</span><br><br>
+        That rate belongs to law 98-15, <i>not</i> the Labour Code — so it is genuinely absent
+        from the corpus. Refused in <b>all 4 modes</b>, with no stray
+        <code>Sources :</code> line and no invented article.
+        <br><br><span style="color:var(--muted)">The only false refusal of the campaign is in
+        <code>bm25</code>, on the Arabic question — 0 shared tokens → 0 extracts → refusal.
+        Exactly what the hybrid mode fixes.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. SUMMARY ================= -->
+<section>
+  <div class="sec-head">
+    <span class="pill" style="background:#f1f5f9;color:var(--muted)">Summary</span>
+    <h2>The three decisions that made it work</h2>
+  </div>
+  <div class="cols">
+    <div class="kpi" style="border-left:5px solid var(--build)">
+      <h4>1 · Chunk by article</h4>
+      <div style="font-size:13.5px">Not by fixed 512-token windows. An article is both the
+      unit of meaning <i>and</i> the unit of citation, so
+      <b>chunk → citation is bijective</b>. That single choice is what makes the
+      anti-hallucination guardrail exact instead of heuristic — and it keeps cross-references
+      (“l’article 45 ci-dessus”) and exceptions (“Sauf dispositions plus favorables…”)
+      intact.</div>
+    </div>
+    <div class="kpi" style="border-left:5px solid var(--eval)">
+      <h4>2 · Measure everything</h4>
+      <div style="font-size:13.5px">RAGAS + retrieval metrics + citation metrics + OTel spans.
+      Every claim became a number, and every failure could be <b>localised</b>: recall high but
+      fidelity low ⇒ generation, not retrieval; spans showed the cost is all neural
+      (rerank 59 %, generation 41 %, search &lt; 1 ms), so a faster index would buy nothing.</div>
+    </div>
+    <div class="kpi" style="border-left:5px solid var(--ver)">
+      <h4>3 · Fail closed</h4>
+      <div style="font-size:13.5px">When in doubt, <b>refuse explicitly</b> rather than invent
+      an article. A legal assistant that says “I don’t know” is usable; one that fabricates a
+      source is a liability. The cost is a conservative system that sometimes refuses answers
+      that were only <i>implicit</i> — accepted, on purpose.</div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:18px">
+    <b>Try it:</b>
+    <code>python -m codtravail_rag.cli ask "Quelle est la durée du congé annuel payé ?"</code> ·
+    <code>… eval --modes dense,bm25,hybrid,hybrid+rerank</code> ·
+    <code>… traces</code> · <code>pytest -q</code> (28 tests, fully offline)
+  </div>
+</section>
+
+<p class="foot">Companion documents — <b>README.md</b> (how to run) ·
+  <b>RAPPORT_TECHNIQUE.md</b> (detailed record)</p>
+
+</div>
+</body>
+</html>

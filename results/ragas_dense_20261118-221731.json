@@ -1,0 +1,129 @@
+{
+  "scores": {
+    "faithfulness": 0.7206,
+    "answer_relevancy": 0.799,
+    "context_precision": 0.9233,
+    "context_recall": 0.9286
+  },
+  "per_sample": [
+    {
+      "id": "q01",
+      "question": "Quelle est la durée du congé annuel payé dont bénéficie un salarié après six mois de service continu ?",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.8648,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q02",
+      "question": "De combien la durée du congé annuel payé est-elle augmentée avec l'ancienneté, et quelle est la limite ?",
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.7457,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q03",
+      "question": "Quelle est la durée de la période d'essai pour un cadre, un employé et un ouvrier en contrat à durée indéterminée ?",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.7477,
+      "context_precision": 0.9167,
+      "context_recall": 0.5
+    },
+    {
+      "id": "q04",
+      "question": "Quelle est la durée du congé de maternité prévue par le Code du travail ?",
+      "faithfulness": 0.6667,
+      "answer_relevancy": 0.8985,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q05",
+      "question": "Quelle est la durée normale de travail des salariés dans les activités non agricoles ?",
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.9299,
+      "context_precision": 0.7556,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q06",
+      "question": "Quelles majorations de salaire s'appliquent aux heures supplémentaires effectuées de jour, de nuit et pendant le jour de repos hebdomadaire ?",
+      "faithfulness": 0.8571,
+      "answer_relevancy": 0.7265,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q07",
+      "question": "Après quelle durée de travail le salarié a-t-il droit à l'indemnité de licenciement et quel est le barème par année d'ancienneté ?",
+      "faithfulness": 0.8571,
+      "answer_relevancy": 0.6182,
+      "context_precision": 0.7,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q08",
+      "question": "En cas de faute grave, l'employeur peut-il licencier le salarié sans préavis ni indemnité ?",
+      "faithfulness": 0.3333,
+      "answer_relevancy": 0.8126,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q09",
+      "question": "Quelles garanties le salarié doit-il avoir avant d'être licencié pour un motif disciplinaire ?",
+      "faithfulness": 0.8571,
+      "answer_relevancy": 0.5694,
+      "context_precision": 0.9167,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q10",
+      "question": "Dans quel délai l'employeur doit-il délivrer le certificat de travail au salarié qui quitte l'entreprise ?",
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.8853,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q11",
+      "question": "Quel est l'âge minimum pour qu'un mineur puisse être employé dans une entreprise ?",
+      "faithfulness": 0.6667,
+      "answer_relevancy": 0.818,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q12",
+      "question": "À partir de combien de salariés un comité de sécurité et d'hygiène doit-il être créé dans l'entreprise ?",
+      "faithfulness": 0.5,
+      "answer_relevancy": 0.7238,
+      "context_precision": 1.0,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q13",
+      "question": "Le harcèlement sexuel commis par l'employeur constitue-t-il une faute grave, et quelles en sont les conséquences pour le salarié qui quitte son travail ?",
+      "faithfulness": 0.75,
+      "answer_relevancy": 0.8463,
+      "context_precision": 0.8875,
+      "context_recall": 1.0
+    },
+    {
+      "id": "q14",
+      "question": "ما هي المدة القانونية للعمل الأسبوعية بالنسبة للأجراء في الأنشطة غير الفلاحية؟",
+      "faithfulness": 0.6,
+      "answer_relevancy": 1.0,
+      "context_precision": 0.75,
+      "context_recall": 0.5
+    }
+  ],
+  "n": 14,
+  "excluded_refusals": [
+    "q15"
+  ],
+  "duration_s": 1034.7,
+  "judge": "ollama:qwen3:8b",
+  "embedding": "bge-m3"
+}
